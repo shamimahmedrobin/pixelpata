@@ -282,6 +282,8 @@ body.locked{overflow:hidden}
 .filter-box select{font:inherit;font-weight:700;padding:11px 40px 11px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
 @media(max-width:680px){.page-top{flex-direction:column;align-items:stretch}.filter-box{justify-content:space-between}.filter-box select{flex:1}}
 @media(max-width:680px){.switch-row{flex-wrap:nowrap;width:100%}.switch-row .btn{flex:1;text-align:center;padding:13px 6px;font-size:15px;white-space:nowrap}}
+.nav{position:relative}
+.cart-btn{flex:0 0 auto;margin-left:auto}
 </style>
 </head>
 <body>
@@ -325,16 +327,11 @@ body.locked{overflow:hidden}
   <div class="drawer-head"><h3>আপনার কার্ট</h3><button class="x" id="closeCart" aria-label="বন্ধ করুন">✕</button></div>
   <div class="drawer-body">
     <div id="cartItems"></div>
-    <form id="orderForm" style="margin-top:22px">
-      <div class="field"><label for="custName">আপনার নাম *</label><input id="custName" required placeholder="যেমন: রহিম উদ্দিন"></div>
-      <div class="field"><label for="custMobile">মোবাইল নম্বর *</label><input id="custMobile" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
-      <div class="field"><label for="custEmail">ইমেইল (ঐচ্ছিক, ডাউনলোড লিংকের জন্য)</label><input id="custEmail" type="email" placeholder="you@example.com"></div>
-    </form>
   </div>
   <div class="drawer-foot">
-    <div class="total-row"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
-    <button class="checkout" id="checkoutBtn">অর্ডার তথ্য তৈরি করুন</button>
-    <p class="small-note">অর্ডার তথ্য তৈরি হলে তা কপি করে সংরক্ষণ করুন। পেমেন্ট নিশ্চিত হওয়ার পর ডাউনলোড লিংক পাঠানো হবে।</p>
+    <div class="total-row small"><span>পণ্যের মোট</span><span id="cartTotal">৳০</span></div>
+    <button class="checkout" id="checkoutBtn">চেকআউটে যান →</button>
+    <p class="small-note">চেকআউট পেজে তথ্য দিয়ে অর্ডার সম্পন্ন করুন।</p>
   </div>
 </aside>
 
@@ -456,37 +453,7 @@ function closeModal(){ modal.classList.remove("show"); syncScrollLock(); }
 document.getElementById("openCart").addEventListener("click", openDrawer);
 document.getElementById("closeCart").addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
-document.getElementById("checkoutBtn").addEventListener("click", () => {
-  const name = document.getElementById("custName").value.trim();
-  const mobile = document.getElementById("custMobile").value.trim();
-  const email = document.getElementById("custEmail").value.trim();
-  if(!name || !mobile){ toast("নাম ও মোবাইল নম্বর দিন"); return; }
-  if(!/^01[3-9]\d{8}$/.test(mobile.replace(/[\s-]/g,""))){ toast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন"); return; }
-  const orderId = "PP-D" + Date.now().toString().slice(-6);
-  const items = cart.map(id => PRODUCTS.find(p => p.id === id));
-  const total = items.reduce((s,p) => s + p.price, 0);
-  const lines = [
-    "PixelPata ডিজিটাল অর্ডার",
-    `অর্ডার নম্বর: ${orderId}`,
-    `নাম: ${name}`,
-    `মোবাইল: ${mobile}`,
-    email ? `ইমেইল: ${email}` : null,
-    "প্রোডাক্ট:",
-    ...items.map(p => `- ${p.name} (${p.bn}) — ৳${p.price}`),
-    `সর্বমোট: ৳${total}`,
-    "পেমেন্টের নির্দেশনা প্রয়োজন।"
-  ].filter(Boolean).join("\n");
-  document.getElementById("modalBody").innerHTML = `
-    <h3>আপনার অর্ডার তথ্য</h3>
-    <p>নিচের তথ্যটি কপি করে সংরক্ষণ করুন। অর্ডার নম্বরটি পেমেন্ট ও ডেলিভারির সময় লাগবে।</p>
-    <pre style="white-space:pre-wrap;background:#f7f5ef;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:inherit;font-size:15px">${lines.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre>
-    <button class="btn btn-primary" id="copyOrder" style="margin-top:16px;width:100%;justify-content:center">অর্ডার তথ্য কপি করুন</button>`;
-  openModal();
-  document.getElementById("copyOrder").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(lines); toast("✓ অর্ডার তথ্য কপি হয়েছে"); }
-    catch(e){ toast("কপি করা যায়নি, তথ্যটি নিজে সংরক্ষণ করুন"); }
-  });
-});
+document.getElementById("checkoutBtn").addEventListener("click", () => { location.href = "checkout.html?type=digital"; });
 function showDetail(id){
   const p = PRODUCTS.find(x => x.id === id); if(!p) return;
   document.getElementById("modalBody").innerHTML = `

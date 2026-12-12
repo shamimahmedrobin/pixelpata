@@ -282,6 +282,8 @@ body.locked{overflow:hidden}
 .filter-box select{font:inherit;font-weight:700;padding:11px 40px 11px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
 @media(max-width:680px){.page-top{flex-direction:column;align-items:stretch}.filter-box{justify-content:space-between}.filter-box select{flex:1}}
 @media(max-width:680px){.switch-row{flex-wrap:nowrap;width:100%}.switch-row .btn{flex:1;text-align:center;padding:13px 6px;font-size:15px;white-space:nowrap}}
+.nav{position:relative}
+.cart-btn{flex:0 0 auto;margin-left:auto}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"PixelPata","alternateName":"পিক্সেলপাতা","description":"খাতা, কলম ও স্টেশনারি আইটেমের দোকান, অনলাইন ডেলিভারিসহ","address":{"@type":"PostalAddress","addressLocality":"Tilagor, Sylhet","addressCountry":"BD"},"areaServed":"BD","currenciesAccepted":"BDT"}
@@ -328,24 +330,11 @@ body.locked{overflow:hidden}
   <div class="drawer-head"><h3>আপনার কার্ট</h3><button class="x" id="closeCart" aria-label="বন্ধ করুন">✕</button></div>
   <div class="drawer-body">
     <div id="cartItems"></div>
-    <form id="orderForm" style="margin-top:22px">
-      <div class="field"><label for="custName">আপনার নাম *</label><input id="custName" required placeholder="যেমন: রহিম উদ্দিন"></div>
-      <div class="field"><label for="custMobile">মোবাইল নম্বর *</label><input id="custMobile" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
-      <div class="field"><label for="custAddress">ডেলিভারির ঠিকানা *</label><textarea id="custAddress" required rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></div>
-      <div class="field"><label for="custArea">ডেলিভারির এলাকা *</label>
-        <select id="custArea">
-          <option value="sylhet">সিলেট শহর (ডেলিভারি ৳৬০, ৳১,৫০০+ অর্ডারে ফ্রি)</option>
-          <option value="outside">সিলেটের বাইরে (কুরিয়ার ৳১২০)</option>
-        </select>
-      </div>
-    </form>
   </div>
   <div class="drawer-foot">
     <div class="total-row small"><span>পণ্যের মোট</span><span id="cartSubtotal">৳০</span></div>
-    <div class="total-row small"><span>ডেলিভারি চার্জ</span><span id="cartDelivery">৳০</span></div>
-    <div class="total-row"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
-    <button class="checkout" id="checkoutBtn">অর্ডার তথ্য তৈরি করুন</button>
-    <p class="small-note">অর্ডার তথ্য তৈরি হলে তা কপি করে সংরক্ষণ করুন। ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।</p>
+    <button class="checkout" id="checkoutBtn">চেকআউটে যান →</button>
+    <p class="small-note">চেকআউট পেজে লোকেশন, ঠিকানা ও পেমেন্ট সম্পন্ন করুন।</p>
   </div>
 </aside>
 
@@ -480,10 +469,7 @@ document.addEventListener("click", e => {
 
 function cartTotals(){
   const subtotal = Object.entries(cart).reduce((s,[id,q]) => s + PRODUCTS.find(p => p.id === id).price * q, 0);
-  const area = document.getElementById("custArea").value;
-  let delivery = 0;
-  if(subtotal > 0) delivery = area === "sylhet" ? (subtotal >= 1500 ? 0 : 60) : 120;
-  return {subtotal, delivery, total: subtotal + delivery, area};
+  return {subtotal};
 }
 function renderCart(){
   const count = Object.values(cart).reduce((s,q) => s+q, 0);
@@ -504,11 +490,8 @@ function renderCart(){
   }
   const t = cartTotals();
   document.getElementById("cartSubtotal").textContent = bnNum(t.subtotal);
-  document.getElementById("cartDelivery").textContent = t.subtotal && t.delivery === 0 ? "ফ্রি" : bnNum(t.delivery);
-  document.getElementById("cartTotal").textContent = bnNum(t.total);
   document.getElementById("checkoutBtn").disabled = !count;
 }
-document.getElementById("custArea").addEventListener("change", renderCart);
 
 const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
 const modal = document.getElementById("modal");
@@ -525,39 +508,7 @@ document.getElementById("openCart").addEventListener("click", openDrawer);
 document.getElementById("closeCart").addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
 
-document.getElementById("checkoutBtn").addEventListener("click", () => {
-  const name = document.getElementById("custName").value.trim();
-  const mobile = document.getElementById("custMobile").value.trim();
-  const address = document.getElementById("custAddress").value.trim();
-  if(!name || !mobile || !address){ toast("নাম, মোবাইল নম্বর ও ঠিকানা দিন"); return; }
-  if(!/^01[3-9]\d{8}$/.test(mobile.replace(/[\s-]/g,""))){ toast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন"); return; }
-  const orderId = "PP-" + Date.now().toString().slice(-6);
-  const t = cartTotals();
-  const lines = [
-    "PixelPata অর্ডার",
-    `অর্ডার নম্বর: ${orderId}`,
-    `নাম: ${name}`,
-    `মোবাইল: ${mobile}`,
-    `ঠিকানা: ${address}`,
-    `এলাকা: ${t.area === "sylhet" ? "সিলেট শহর" : "সিলেটের বাইরে (কুরিয়ার)"}`,
-    "প্রোডাক্ট:",
-    ...Object.entries(cart).map(([id,q]) => { const p = PRODUCTS.find(x => x.id === id); return `- ${p.name} × ${q} — ৳${p.price*q}`; }),
-    `পণ্যের মোট: ৳${t.subtotal}`,
-    `ডেলিভারি চার্জ: ৳${t.delivery}`,
-    `সর্বমোট: ৳${t.total}`,
-    "পেমেন্ট: ক্যাশ অন ডেলিভারি / মোবাইল ব্যাংকিং"
-  ].join("\n");
-  document.getElementById("modalBody").innerHTML = `
-    <h3>আপনার অর্ডার তথ্য</h3>
-    <p>নিচের তথ্যটি কপি করে সংরক্ষণ করুন। অর্ডার নম্বরটি ডেলিভারির সময় লাগবে।</p>
-    <pre style="white-space:pre-wrap;background:#f7f5ef;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:inherit;font-size:15px">${lines.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre>
-    <button class="btn btn-primary" id="copyOrder" style="margin-top:16px;width:100%;justify-content:center">অর্ডার তথ্য কপি করুন</button>`;
-  openModal();
-  document.getElementById("copyOrder").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(lines); toast("✓ অর্ডার তথ্য কপি হয়েছে"); }
-    catch(e){ toast("কপি করা যায়নি, তথ্যটি নিজে সংরক্ষণ করুন"); }
-  });
-});
+document.getElementById("checkoutBtn").addEventListener("click", () => { location.href = "checkout.html?type=stationery"; });
 
 function showDetail(id){
   const p = PRODUCTS.find(x => x.id === id); if(!p) return;

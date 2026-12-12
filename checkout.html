@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>চেকআউট — PixelPata | পিক্সেলপাতা</title>
+<meta name="description" content="PixelPata চেকআউট — টিলাগড়, সিলেট থেকে স্টেশনারি ও ডিজিটাল প্রোডাক্টের অর্ডার সম্পন্ন করুন।">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b7a55'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>P</text><circle cx='76' cy='76' r='10' fill='%23f5a623'/></svg>">
+<style>
+:root{
+  --ink:#10231c; --muted:#5b6f67; --bg:#f7f5ef; --card:#fff; --line:#e3e0d4;
+  --green:#0b7a55; --green-d:#075c40; --amber:#ffb020; --coral:#ff6b4a; --violet:#6c5ce7; --blue:#2477c9;
+  --radius:20px; --shadow:0 18px 45px rgba(16,35,28,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.en{font-family:"Plus Jakarta Sans","Hind Siliguri",sans-serif}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px;position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;right:7px;bottom:7px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15.5px}
+.nav nav a:hover{color:var(--green)}
+.cart-btn{margin-left:6px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.cart-count{background:var(--amber);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 5px}
+.burger{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;height:42px;font-size:20px}
+
+/* hero */
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#cdeeda 0%,transparent 65%);top:-220px;right:-140px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;position:relative}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#e2f3ea;color:var(--green-d);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.18;font-weight:700;margin:18px 0 14px}
+h1 .hl{color:var(--green);position:relative;white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:#ffe1a1;z-index:-1;border-radius:4px}
+.lead{font-size:18.5px;color:var(--muted);max-width:540px}
+.hero-cta{display:flex;gap:14px;margin:28px 0 22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 26px;font-weight:700;font-size:16.5px;border:2px solid transparent;transition:.18s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-d);transform:translateY(-1px)}
+.btn-ghost{background:#fff;border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green-d)}
+.hero-points{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:15px}
+.hero-points span::before{content:"✓ ";color:var(--green);font-weight:800}
+
+/* hero preview collage */
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+.mini b{font-size:19px;line-height:1.35}
+.mini small{font-weight:600;opacity:.85}
+.mini .tag{align-self:flex-start;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:700}
+.m1{background:linear-gradient(140deg,#0b7a55,#0aa06e);color:#fff;transform:rotate(-1.4deg)}
+.m2{background:linear-gradient(140deg,#ffb020,#ff8a3d);color:#3a2400;transform:rotate(1.2deg);margin-top:26px}
+.m3{background:#fff;border:1px solid var(--line);transform:rotate(1deg)}
+.m4{background:linear-gradient(140deg,#6c5ce7,#8e7bff);color:#fff;transform:rotate(-1.2deg);margin-top:26px}
+.mini .lines{margin-top:12px;display:grid;gap:7px}
+.mini .lines i{height:8px;border-radius:99px;background:currentColor;opacity:.28}
+.mini .lines i:nth-child(2){width:72%}.mini .lines i:nth-child(3){width:48%}
+
+/* trust strip */
+.trust{padding:26px 0 8px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:13px;align-items:flex-start}
+.trust-card .ic{font-size:24px;line-height:1}
+.trust-card b{display:block;font-size:16px}
+.trust-card p{color:var(--muted);font-size:14px;line-height:1.5}
+
+/* sections */
+section{padding:58px 0 10px}
+.sec-head{max-width:680px;margin-bottom:30px}
+.kicker{color:var(--green);font-weight:800;letter-spacing:.04em;font-size:14px;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin:6px 0 8px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* filters + products */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{height:196px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;top:-80px}
+.thumb .cat{align-self:flex-start;background:rgba(255,255,255,.9);color:var(--ink);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 12px;position:relative;z-index:1}
+.thumb .mock{background:rgba(255,255,255,.94);border-radius:14px;padding:14px 16px;position:relative;z-index:1;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.thumb .mock b{font-size:16.5px;line-height:1.35;display:block}
+.thumb .mock small{color:var(--muted);font-weight:600}
+.t-green{background:linear-gradient(140deg,#0b7a55,#0aa06e)}
+.t-amber{background:linear-gradient(140deg,#ffb020,#ff8a3d)}
+.t-blue{background:linear-gradient(140deg,#2477c9,#3fa7e0)}
+.t-coral{background:linear-gradient(140deg,#ff6b4a,#ff9472)}
+.t-violet{background:linear-gradient(140deg,#6c5ce7,#9a86ff)}
+.t-dark{background:linear-gradient(140deg,#10231c,#1d4636)}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:20px;line-height:1.35}
+.card-body p{color:var(--muted);font-size:15px;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted)}
+.meta span{background:#f1efe6;border-radius:8px;padding:2px 9px}
+.price-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+.price{font-size:25px;font-weight:800}
+.old{color:var(--muted);text-decoration:line-through;font-weight:600}
+.off{background:#ffe9e3;color:#c2410c;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.card-actions{display:flex;gap:10px;margin-top:12px}
+.btn-add{flex:1;background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:15.5px}
+.btn-add:hover{background:var(--green-d)}
+.btn-add.added{background:var(--ink)}
+.btn-detail{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700;font-size:15.5px}
+.btn-detail:hover{border-color:var(--green);color:var(--green-d)}
+
+/* bundle banner */
+.bundle{margin-top:34px;background:linear-gradient(120deg,#10231c,#14532d);color:#fff;border-radius:26px;padding:38px;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+.bundle h3{font-size:30px;line-height:1.3}
+.bundle p{color:#c9ddd2;margin-top:8px;max-width:560px}
+.bundle .price{color:#fff;font-size:38px}
+.bundle .old{color:#9db8ab}
+.bundle-box{text-align:right}
+.bundle .btn-primary{background:var(--amber);color:var(--ink)}
+.bundle .btn-primary:hover{background:#ffc14d}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .num{width:46px;height:46px;border-radius:14px;background:#e2f3ea;color:var(--green-d);font-weight:800;font-size:20px;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15.5px}
+.pay-note{margin-top:20px;background:#fff7e0;border:1px solid #f3dd9a;border-radius:16px;padding:18px 22px;font-size:15.5px}
+.pay-note b{color:#8a5a00}
+
+/* faq */
+.faq{max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15.5px}
+
+/* about / contact */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.panel h3{font-size:22px;margin-bottom:10px}
+.panel p{color:var(--muted);font-size:16px}
+.panel ul{margin:14px 0 0 20px;color:var(--muted);font-size:15.5px}
+.contact-line{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.contact-line:last-of-type{border-bottom:0}
+.contact-line b{min-width:96px}
+.wa-btn{display:inline-flex;gap:9px;align-items:center;background:#22c15e;color:#fff;font-weight:800;border-radius:999px;padding:13px 24px;margin-top:18px;font-size:16px}
+.wa-btn:hover{background:#1aa34e}
+
+/* policies */
+.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.policy{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.policy h3{font-size:19px;margin-bottom:10px}
+.policy p,.policy li{color:var(--muted);font-size:14.5px}
+.policy ul{margin-left:18px;display:grid;gap:6px}
+
+/* footer */
+footer{margin-top:70px;background:var(--ink);color:#c9ddd2;padding:52px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+footer .logo{color:#fff}
+footer p{font-size:15px;margin-top:12px;max-width:380px}
+footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:9px;font-size:15px}
+footer a:hover{color:var(--amber)}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:20px;font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(10,25,19,.55);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:.28s;display:flex;flex-direction:column;box-shadow:-18px 0 45px rgba(0,0,0,.2)}
+.drawer.show{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:21px}
+.x{border:0;background:#f1efe6;width:38px;height:38px;border-radius:50%;font-size:18px}
+.drawer-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px 22px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.cart-item .dot{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff;font-size:22px}
+.cart-item b{line-height:1.35;display:block}
+.cart-item small{color:var(--muted);font-weight:600}
+.remove{border:0;background:none;color:#c2410c;font-weight:700;font-size:13.5px;padding:0}
+.empty{text-align:center;color:var(--muted);padding:44px 10px}
+.empty .big{font-size:46px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15.5px;background:#fff}
+.field input:focus,.field select:focus{outline:2px solid #bfe6d4;border-color:var(--green)}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 22px}
+.total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:14px}
+.checkout{width:100%;background:var(--green);color:#fff;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800}
+.checkout:hover{background:var(--green-d)}
+.checkout:disabled{background:#b9c6c0;cursor:not-allowed}
+.small-note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:10px}
+body.locked{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px;overscroll-behavior:contain}
+.modal.show{display:grid}
+.modal-card{background:#fff;border-radius:24px;max-width:640px;width:100%;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:32px;position:relative;box-shadow:var(--shadow)}
+.modal-card h3{font-size:26px;line-height:1.3;padding-right:40px}
+.modal-card .x{position:absolute;top:18px;right:18px}
+.modal-card p{color:var(--muted);margin:12px 0}
+.modal-card ul{margin:10px 0 10px 20px;color:var(--muted);display:grid;gap:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:700;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#22c15e;color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+
+@media(max-width:960px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .steps,.policy-grid{grid-template-columns:1fr}
+  .bundle{grid-template-columns:1fr}
+  .bundle-box{text-align:left}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .nav nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--line);gap:14px}
+  .nav nav.open{display:flex}
+  .burger{display:block}
+  .cart-btn{margin-left:10px;padding:9px 14px}
+  .grid{grid-template-columns:1fr}
+  .collage{gap:12px}
+  .mini{min-height:140px;padding:16px}
+  .hero{padding-top:42px}
+  section{padding-top:44px}
+  .bundle{padding:28px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  .float-wa{padding:12px 16px;font-size:15px}
+}
+
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-weight:700}
+.qty button{border:0;background:none;font-size:18px;width:24px;height:24px;line-height:1}
+.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:15.5px;background:#fff}
+.total-row.small{font-size:15px;color:var(--muted);font-weight:600}
+
+.thumb{height:196px;padding:0}
+.thumb::after{display:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .cat{position:absolute;top:14px;left:14px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.choice{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.choice img{width:100%;height:230px;object-fit:cover;display:block}
+.choice-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.choice-body h2{font-size:26px;line-height:1.3}
+.choice-body p{color:var(--muted)}
+.choice-body .btn{margin-top:auto;justify-content:center}
+.switch-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:680px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .choice-grid{grid-template-columns:1fr}
+  .thumb{height:118px}
+  .thumb .cat{top:8px;left:8px;font-size:11px;padding:2px 9px}
+  .card-body{padding:13px;gap:7px}
+  .card-body h3{font-size:16px;line-height:1.4}
+  .card-body p{font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{display:none}
+  .price{font-size:19px}
+  .old{font-size:13.5px}
+  .off{font-size:11.5px;padding:1px 7px}
+  .card-actions{flex-direction:column;gap:8px}
+  .btn-add,.btn-detail{width:100%;padding:10px 8px;font-size:14px}
+  .filters{gap:8px}
+  .chip{padding:7px 13px;font-size:13.5px}
+}
+.hero-grid{grid-template-columns:1fr}
+.hero .lead{max-width:760px}
+#shop{padding-top:8px}
+.page-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 22px}
+.filter-box{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.filter-box select{font:inherit;font-weight:700;padding:11px 40px 11px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+@media(max-width:680px){.page-top{flex-direction:column;align-items:stretch}.filter-box{justify-content:space-between}.filter-box select{flex:1}}
+@media(max-width:680px){.switch-row{flex-wrap:nowrap;width:100%}.switch-row .btn{flex:1;text-align:center;padding:13px 6px;font-size:15px;white-space:nowrap}}
+
+.nav{position:relative}
+.cart-btn{flex:0 0 auto;margin-left:auto}
+.co-wrap{max-width:860px;margin:0 auto;padding:26px 20px 70px}
+.co-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.co-card h2{font-size:21px;margin-bottom:16px}
+.co-item{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.co-item:last-child{border-bottom:none}
+.co-item img{width:58px;height:58px;object-fit:cover;border-radius:13px;flex:none}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.loc-opt{border:2px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;display:block;background:#fff}
+.loc-opt input{accent-color:var(--green);width:19px;height:19px;vertical-align:-3px;margin-right:8px}
+.loc-opt b{font-size:17px}
+.loc-opt p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.loc-opt.sel{border-color:var(--green);background:#eef7f1}
+@media(max-width:680px){.loc-grid{grid-template-columns:1fr}.co-card{padding:19px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo en" href="index.html"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
+    <button class="burger" id="burger" aria-label="মেনু">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">হোম</a>
+      <a href="stationery.html">স্টেশনারি</a>
+      <a href="digital.html">ডিজিটাল প্রোডাক্ট</a>
+    </nav>
+    <a class="cart-btn" id="cartLink" href="stationery.html" style="text-decoration:none">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="co-wrap">
+    <h1 id="coTitle" style="font-size:clamp(28px,5vw,40px);margin-bottom:20px">চেকআউট</h1>
+    <div id="coEmpty" class="co-card" style="display:none;text-align:center">
+      <div style="font-size:52px">🛒</div>
+      <p style="margin:12px 0 20px">আপনার কার্ট খালি। আগে প্রোডাক্ট যোগ করুন।</p>
+      <a class="btn btn-primary" href="stationery.html">✏️ স্টেশনারি প্রোডাক্ট</a>
+      <a class="btn btn-ghost" href="digital.html">💻 ডিজিটাল প্রোডাক্ট</a>
+    </div>
+    <div id="coMain">
+      <div class="co-card">
+        <h2>আপনার অর্ডার</h2>
+        <div id="coItems"></div>
+      </div>
+
+      <div class="co-card" id="locCard">
+        <h2>📍 আপনার লোকেশন</h2>
+        <div class="loc-grid">
+          <label class="loc-opt sel" id="locSylhet">
+            <input type="radio" name="location" value="sylhet" checked><b>সিলেটের ভিতরে</b>
+            <p>হোম ডেলিভারি ৳৬০ · ৳১,৫০০ বা তার বেশি অর্ডারে ডেলিভারি ফ্রি</p>
+          </label>
+          <label class="loc-opt" id="locOutside">
+            <input type="radio" name="location" value="outside"><b>সিলেটের বাহিরে</b>
+            <p>কুরিয়ারে ডেলিভারি ৳১২০ · সারা দেশে পাঠানো হয়</p>
+          </label>
+        </div>
+      </div>
+
+      <div class="co-card">
+        <h2>আপনার তথ্য</h2>
+        <div class="field"><label for="custName">আপনার নাম *</label><input id="custName" placeholder="যেমন: রহিম উদ্দিন"></div>
+        <div class="field"><label for="custMobile">মোবাইল নম্বর *</label><input id="custMobile" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+        <div class="field" id="addrField"><label for="custAddress">ডেলিভারির ঠিকানা *</label><textarea id="custAddress" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></div>
+        <div class="field" id="emailField" style="display:none"><label for="custEmail">ইমেইল (ঐচ্ছিক)</label><input id="custEmail" inputmode="email" placeholder="example@mail.com"></div>
+      </div>
+
+      <div class="co-card">
+        <h2>পেমেন্ট</h2>
+        <div id="payOptions"></div>
+        <div style="margin-top:18px">
+          <div class="total-row small"><span>পণ্যের মোট</span><span id="coSubtotal">৳০</span></div>
+          <div class="total-row small" id="delRow"><span>ডেলিভারি চার্জ</span><span id="coDelivery">৳০</span></div>
+          <div class="total-row"><span>সর্বমোট</span><span id="coTotal">৳০</span></div>
+        </div>
+        <button class="checkout" id="placeOrder" style="margin-top:16px">অর্ডার সম্পন্ন করুন</button>
+        <p class="small-note">অর্ডার সম্পন্ন হলে অর্ডার তথ্য তৈরি হবে — তা কপি করে সংরক্ষণ করুন।</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="x modal-x" id="closeModal" aria-label="বন্ধ করুন">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STATIONERY_PRODUCTS = [
+  {id:"khata-a4", cat:"খাতা ও নোটবুক", name:"A4 খাতা (২০০ পৃষ্ঠা)", bn:"A4 খাতা", price:120, old:150, theme:"t-green", icon:"📓",
+   mock:"A4 খাতা · ২০০ পৃষ্ঠা", mockSub:"সাদা কাগজ · মজবুত বাঁধাই",
+   desc:"স্কুল, কলেজ ও অফিসের জন্য ২০০ পৃষ্ঠার A4 সাইজের খাতা। মসৃণ সাদা কাগজ, কলমে লিখতে আরামদায়ক।",
+   meta:["A4 সাইজ","২০০ পৃষ্ঠা","সাদা কাগজ"],
+   inside:["A4 সাইজ (২১০ × ২৯৭ মিমি)","২০০ পৃষ্ঠা","মজবুত কভার ও বাঁধাই"]},
+  {id:"khata-pack", cat:"খাতা ও নোটবুক", name:"খাতা প্যাক (৬টি, A4 ২০০ পৃষ্ঠা)", bn:"খাতা প্যাক ৬টি", price:650, old:900, theme:"t-green", icon:"📚",
+   mock:"খাতা প্যাক · ৬টি", mockSub:"A4 · প্রতিটি ২০০ পৃষ্ঠা",
+   desc:"একসাথে ৬টি A4 খাতার সাশ্রয়ী প্যাক। সারা বছরের পড়াশোনার জন্য একবারেই কিনে রাখুন।",
+   meta:["৬টি খাতা","A4 সাইজ","সাশ্রয়ী প্যাক"],
+   inside:["৬টি A4 খাতা","প্রতিটি ২০০ পৃষ্ঠা","সাদা কাগজ, মজবুত বাঁধাই"]},
+  {id:"notebook", cat:"খাতা ও নোটবুক", name:"ডায়েরি নোটবুক", bn:"ডায়েরি নোটবুক", price:250, old:320, theme:"t-violet", icon:"📔",
+   mock:"ডায়েরি নোটবুক", mockSub:"হার্ড কভার · রুলড পেজ",
+   desc:"প্রতিদিনের নোট, পরিকল্পনা ও ডায়েরি লেখার জন্য হার্ড কভারের সুন্দর নোটবুক।",
+   meta:["হার্ড কভার","রুলড পেজ","বহনযোগ্য"],
+   inside:["হার্ড কভার নোটবুক","রুলড (লাইন টানা) পেজ","বুকমার্ক রিবন"]},
+  {id:"kolom-pack", cat:"কলম ও পেন্সিল", name:"বলপেন প্যাক (১০টি)", bn:"বলপেন প্যাক", price:100, old:130, theme:"t-blue", icon:"🖊️",
+   mock:"বলপেন · ১০টি প্যাক", mockSub:"কালো ও নীল কালি",
+   desc:"প্রতিদিনের লেখার জন্য মসৃণ বলপেনের ১০টির প্যাক। স্কুল, অফিস ও পরীক্ষার জন্য উপযোগী।",
+   meta:["১০টি কলম","মসৃণ লেখা","কালো/নীল"],
+   inside:["১০টি বলপেন","কালো ও নীল কালি মিশ্রিত","দীর্ঘস্থায়ী কালি"]},
+  {id:"gel-pen", cat:"কলম ও পেন্সিল", name:"জেল কলম সেট (৬টি)", bn:"জেল কলম সেট", price:180, old:240, theme:"t-blue", icon:"✒️",
+   mock:"জেল কলম · ৬টি সেট", mockSub:"মসৃণ জেল কালি",
+   desc:"ঝরঝরে লেখার জন্য ৬টি জেল কলমের সেট। নোট ও পরীক্ষার খাতায় পরিষ্কার লেখা পাবেন।",
+   meta:["৬টি কলম","জেল কালি","পরিষ্কার লেখা"],
+   inside:["৬টি জেল কলম","ফাইন টিপ","মসৃণ কালি প্রবাহ"]},
+  {id:"highlighter", cat:"কলম ও পেন্সিল", name:"হাইলাইটার সেট (৬ রঙ)", bn:"হাইলাইটার সেট", price:200, old:260, theme:"t-amber", icon:"🖍️",
+   mock:"হাইলাইটার · ৬ রঙ", mockSub:"পড়া মার্ক করার জন্য",
+   desc:"বইয়ের গুরুত্বপূর্ণ লাইন মার্ক করার জন্য ৬ রঙের হাইলাইটার সেট।",
+   meta:["৬টি রঙ","উজ্জ্বল কালি","ছাত্রদের জন্য"],
+   inside:["৬ রঙের হাইলাইটার","চিজেল টিপ","দ্রুত শুকায়"]},
+  {id:"pencil-box", cat:"স্কুল", name:"পেন্সিল বক্স সেট", bn:"পেন্সিল বক্স সেট", price:150, old:200, theme:"t-coral", icon:"✏️",
+   mock:"পেন্সিল বক্স সেট", mockSub:"পেন্সিল · রাবার · শার্পনার · স্কেল",
+   desc:"পেন্সিল, রাবার, শার্পনার ও স্কেলসহ সম্পূর্ণ পেন্সিল বক্স সেট। ছোটদের স্কুলের জন্য তৈরি।",
+   meta:["সম্পূর্ণ সেট","স্কুলের জন্য","মজবুত বক্স"],
+   inside:["পেন্সিল বক্স","পেন্সিল ও রাবার","শার্পনার ও স্কেল"]},
+  {id:"geometry", cat:"স্কুল", name:"জ্যামিতি বক্স", bn:"জ্যামিতি বক্স", price:220, old:280, theme:"t-coral", icon:"📐",
+   mock:"জ্যামিতি বক্স", mockSub:"কম্পাস · স্কেল · চাঁদা",
+   desc:"গণিত ক্লাসের জন্য কম্পাস, স্কেল, চাঁদা ও সেট স্কয়ারসহ সম্পূর্ণ জ্যামিতি বক্স।",
+   meta:["সম্পূর্ণ সেট","গণিতের জন্য","টিনের বক্স"],
+   inside:["কম্পাস ও ডিভাইডার","স্কেল ও চাঁদা","সেট স্কয়ার"]},
+  {id:"color-pencil", cat:"আর্ট", name:"রঙ পেন্সিল (২৪ রঙ)", bn:"রঙ পেন্সিল ২৪ রঙ", price:320, old:420, theme:"t-amber", icon:"🎨",
+   mock:"রঙ পেন্সিল · ২৪ রঙ", mockSub:"উজ্জ্বল ও মসৃণ রঙ",
+   desc:"আঁকা ও রঙ করার জন্য ২৪ রঙের রঙ পেন্সিল সেট। শিশু ও শিল্পীদের জন্য।",
+   meta:["২৪টি রঙ","উজ্জ্বল রঙ","আর্টের জন্য"],
+   inside:["২৪ রঙের পেন্সিল","মসৃণ লিড","সুন্দর প্যাকেজিং"]},
+  {id:"office-set", cat:"অফিস", name:"অফিস স্টেশনারি সেট", bn:"অফিস স্টেশনারি সেট", price:450, old:580, theme:"t-dark", icon:"🗂️",
+   mock:"অফিস সেট", mockSub:"স্ট্যাপলার · টেপ · ফাইল · আঠা",
+   desc:"অফিসের প্রতিদিনের কাজের জন্য স্ট্যাপলার, টেপ, আঠা, ফাইল ও পিনসহ সম্পূর্ণ সেট।",
+   meta:["সম্পূর্ণ সেট","অফিসের জন্য","এক প্যাকে সব"],
+   inside:["স্ট্যাপলার ও পিন","টেপ ও আঠা","ফাইল ফোল্ডার"]},
+  {id:"combo", cat:"কম্বো", name:"স্কুল স্টেশনারি কম্বো", bn:"স্কুল কম্বো", price:999, old:1440, theme:"t-dark", icon:"🎒",
+   mock:"স্কুল কম্বো · ৳৯৯৯", mockSub:"আলাদা কিনলে ৳১,৪৪০",
+   desc:"খাতা প্যাক, বলপেন প্যাক, পেন্সিল বক্স সেট, জ্যামিতি বক্স ও রঙ পেন্সিল একসাথে কম্বো অফারে।",
+   meta:["৫টি আইটেম","সবচেয়ে সাশ্রয়ী","স্কুলের জন্য"],
+   inside:["খাতা প্যাক (৬টি)","বলপেন প্যাক (১০টি)","পেন্সিল বক্স সেট","জ্যামিতি বক্স","রঙ পেন্সিল (২৪ রঙ)"]}
+];
+const DIGITAL_PRODUCTS = [
+  {id:"fb-kit", cat:"ফেসবুক শপ", name:"Facebook Shop Seller Kit", bn:"ফেসবুক শপ সেলার কিট", price:499, old:799, icon:"🛍️",
+   desc:"ফেসবুক পেজে প্রোডাক্ট পোস্ট, অফার ব্যানার ও প্রাইস ট্যাগের ৫০টি editable টেমপ্লেট। নিজের ছবি ও দাম বসালেই পোস্ট রেডি।",
+   meta:["৫০টি টেমপ্লেট","Editable","বাংলা নির্দেশনা"],
+   inside:["প্রোডাক্ট পোস্ট টেমপ্লেট (২০টি)","অফার ও সেল ব্যানার (১৫টি)","প্রাইস ট্যাগ ও কভার ফটো (১৫টি)","নিজের ছবি-দাম বসানোর বাংলা গাইড"]},
+  {id:"doc-kit", cat:"বিজনেস ডকুমেন্ট", name:"Small Business Document Kit", bn:"বিজনেস ডকুমেন্ট কিট", price:399, old:649, icon:"🧾",
+   desc:"ইনভয়েস, কোটেশন, মানি রসিদ, প্রাইস লিস্ট ও লেটারহেডের editable টেমপ্লেট। নিজের দোকানের নাম-লোগো বসিয়ে ব্যবহার করুন।",
+   meta:["৫ ধরনের ডকুমেন্ট","Editable","প্রিন্ট-রেডি"],
+   inside:["Invoice টেমপ্লেট (৩টি ডিজাইন)","Quotation টেমপ্লেট","Money Receipt টেমপ্লেট","Price List ও Letterhead","নাম-লোগো বসানোর গাইড"]},
+  {id:"sheet", cat:"হিসাব", name:"দোকানের হিসাবের Sheet", bn:"দোকানের হিসাবের শিট", price:299, old:499, icon:"📊",
+   desc:"দৈনিক বিক্রি, স্টক, বাকি ও খরচের হিসাবের বাংলা Excel/Google Sheets। মোবাইল থেকেই প্রতিদিনের হিসাব রাখুন।",
+   meta:["Excel + Google Sheets","বাংলা","মোবাইলে চলবে"],
+   inside:["দৈনিক বিক্রির শিট","স্টক হিসাবের শিট","বাকির খাতা শিট","খরচের হিসাব ও মাসিক সারাংশ"]},
+  {id:"kids", cat:"বাচ্চাদের শেখা", name:"Kids Learning Printable Bundle", bn:"বাচ্চাদের লার্নিং প্রিন্টেবল", price:249, old:399, icon:"🎨",
+   desc:"বাংলা ও ইংরেজি বর্ণমালা, সংখ্যা, tracing ও coloring worksheet-এর printable PDF বান্ডল। প্রিন্ট করে বাচ্চাকে অনুশীলন করান।",
+   meta:["Printable PDF","বাংলা + ইংরেজি","A4 সাইজ"],
+   inside:["বাংলা বর্ণমালা ওয়ার্কশিট","ইংরেজি Alphabet ওয়ার্কশিট","সংখ্যা শেখার পেজ","Coloring পেজ (২০টি)"]},
+  {id:"cv", cat:"ক্যারিয়ার", name:"CV Template Pack", bn:"CV টেমপ্লেট প্যাক", price:199, old:349, icon:"📄",
+   desc:"চাকরির আবেদনের জন্য আধুনিক CV ও cover letter টেমপ্লেট, বাংলা ও ইংরেজি দুই ফরম্যাটেই। নিজের তথ্য বসালেই তৈরি।",
+   meta:["বাংলা + ইংরেজি","Editable","Cover Letterসহ"],
+   inside:["CV টেমপ্লেট (৪টি ডিজাইন)","Cover Letter টেমপ্লেট","বাংলা ও ইংরেজি সংস্করণ","তথ্য বসানোর গাইড"]},
+  {id:"bundle", cat:"বান্ডল", name:"PixelPata Complete Bundle", bn:"কমপ্লিট বান্ডল (সব ৫টি)", price:999, old:1645, icon:"🎁",
+   desc:"উপরের সব ৫টি ডিজিটাল প্রোডাক্ট একসাথে বান্ডল অফারে। ফেসবুক শপ কিট, ডকুমেন্ট কিট, হিসাবের শিট, বাচ্চাদের ওয়ার্কশিট ও CV প্যাক।",
+   meta:["৫টি প্রোডাক্ট","সবচেয়ে সাশ্রয়ী","বান্ডল অফার"],
+   inside:["Facebook Shop Seller Kit","Small Business Document Kit","দোকানের হিসাবের Sheet","Kids Learning Printable Bundle","CV Template Pack"]}
+];
+const type = new URLSearchParams(location.search).get("type") === "digital" ? "digital" : "stationery";
+const PRODUCTS = type === "digital" ? DIGITAL_PRODUCTS : STATIONERY_PRODUCTS;
+const CART_KEY = type === "digital" ? "pixelpata_digital_cart" : "pixelpata_cart_v2";
+const bnNum = n => "৳" + n.toLocaleString("en-IN").replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const bnQty = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+let cart = {};
+try {
+  const raw = JSON.parse(localStorage.getItem(CART_KEY) || (type === "digital" ? "[]" : "{}"));
+  if (Array.isArray(raw)) raw.forEach(id => cart[id] = (cart[id] || 0) + 1); else cart = raw;
+} catch(e) { cart = {}; }
+Object.keys(cart).forEach(id => { if(!PRODUCTS.find(p => p.id === id)) delete cart[id]; });
+function saveCart(){
+  if (type === "digital") localStorage.setItem(CART_KEY, JSON.stringify(Object.keys(cart)));
+  else localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function location_(){ return document.querySelector('input[name="location"]:checked').value; }
+function totals(){
+  const subtotal = Object.entries(cart).reduce((s,[id,q]) => s + PRODUCTS.find(p => p.id === id).price * q, 0);
+  let delivery = 0;
+  if (type === "stationery" && subtotal > 0)
+    delivery = location_() === "sylhet" ? (subtotal >= 1500 ? 0 : 60) : 120;
+  return {subtotal, delivery, total: subtotal + delivery};
+}
+function render(){
+  const count = Object.values(cart).reduce((s,q) => s+q, 0);
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("coEmpty").style.display = count ? "none" : "block";
+  document.getElementById("coMain").style.display = count ? "block" : "none";
+  document.getElementById("coItems").innerHTML = Object.entries(cart).map(([id,q]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    const qtyCtl = type === "stationery"
+      ? `<span class="qty"><button data-dec="${p.id}" aria-label="কমান">−</button>${bnQty(q)}<button data-inc="${p.id}" aria-label="বাড়ান">+</button></span>`
+      : "";
+    return `<div class="co-item">
+      <img src="assets/${p.id}.jpg" alt="">
+      <div style="flex:1"><b>${p.name}</b><br><small>${bnNum(p.price)}${type === "stationery" ? " × " + bnQty(q) : ""}</small><br>
+      ${qtyCtl} <button class="remove" data-remove="${p.id}">সরিয়ে ফেলুন</button></div>
+      <b>${bnNum(p.price*q)}</b></div>`;
+  }).join("");
+  const t = totals();
+  document.getElementById("coSubtotal").textContent = bnNum(t.subtotal);
+  document.getElementById("coDelivery").textContent = t.subtotal && t.delivery === 0 ? "ফ্রি" : bnNum(t.delivery);
+  document.getElementById("coTotal").textContent = bnNum(t.total);
+}
+document.getElementById("coItems").addEventListener("click", e => {
+  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+  if (inc) cart[inc.dataset.inc]++;
+  else if (dec) { cart[dec.dataset.dec]--; if (cart[dec.dataset.dec] <= 0) delete cart[dec.dataset.dec]; }
+  else if (rem) delete cart[rem.dataset.remove];
+  else return;
+  saveCart(); render();
+});
+document.querySelectorAll('input[name="location"]').forEach(r => r.addEventListener("change", () => {
+  document.getElementById("locSylhet").classList.toggle("sel", location_() === "sylhet");
+  document.getElementById("locOutside").classList.toggle("sel", location_() === "outside");
+  render();
+}));
+// page setup by type
+document.getElementById("coTitle").textContent = type === "digital" ? "চেকআউট — ডিজিটাল প্রোডাক্ট" : "চেকআউট — স্টেশনারি প্রোডাক্ট";
+document.getElementById("cartLink").href = type === "digital" ? "digital.html" : "stationery.html";
+if (type === "digital") {
+  document.getElementById("locCard").style.display = "none";
+  document.getElementById("addrField").style.display = "none";
+  document.getElementById("delRow").style.display = "none";
+  document.getElementById("emailField").style.display = "block";
+  document.getElementById("payOptions").innerHTML =
+    `<label class="loc-opt sel" style="display:block"><input type="radio" name="pay" value="mobile" checked><b>মোবাইল ব্যাংকিং</b><p>অর্ডারের পর পেমেন্টের নির্দেশনা দেওয়া হবে। পেমেন্ট নিশ্চিত হলে ডাউনলোড লিংক পাঠানো হবে।</p></label>`;
+} else {
+  document.getElementById("payOptions").innerHTML =
+    `<div class="loc-grid">
+       <label class="loc-opt sel" id="payCod"><input type="radio" name="pay" value="cod" checked><b>ক্যাশ অন ডেলিভারি</b><p>পণ্য হাতে পেয়ে টাকা পরিশোধ করুন</p></label>
+       <label class="loc-opt" id="payMobile"><input type="radio" name="pay" value="mobile"><b>মোবাইল ব্যাংকিং</b><p>অর্ডারের পর পেমেন্টের নির্দেশনা দেওয়া হবে</p></label>
+     </div>`;
+  document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener("change", () => {
+    const v = document.querySelector('input[name="pay"]:checked').value;
+    document.getElementById("payCod").classList.toggle("sel", v === "cod");
+    document.getElementById("payMobile").classList.toggle("sel", v === "mobile");
+  }));
+}
+const modal = document.getElementById("modal");
+function openModal(){ modal.classList.add("show"); document.body.classList.add("locked"); document.documentElement.style.overflow = "hidden"; }
+function closeModal(){ modal.classList.remove("show"); document.body.classList.remove("locked"); document.documentElement.style.overflow = ""; }
+document.getElementById("closeModal").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
+document.getElementById("placeOrder").addEventListener("click", () => {
+  const name = document.getElementById("custName").value.trim();
+  const mobile = document.getElementById("custMobile").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const email = document.getElementById("custEmail").value.trim();
+  if (!name || !mobile || (type === "stationery" && !address)) { toast("সব প্রয়োজনীয় তথ্য দিন"); return; }
+  if (!/^01[3-9]\d{8}$/.test(mobile.replace(/[\s-]/g,""))) { toast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন"); return; }
+  const t = totals();
+  const orderId = (type === "digital" ? "PP-D" : "PP-") + Date.now().toString().slice(-6);
+  const pay = document.querySelector('input[name="pay"]:checked').value;
+  const lines = [
+    type === "digital" ? "PixelPata ডিজিটাল অর্ডার" : "PixelPata অর্ডার",
+    `অর্ডার নম্বর: ${orderId}`,
+    `নাম: ${name}`,
+    `মোবাইল: ${mobile}`,
+    type === "stationery" ? `লোকেশন: ${location_() === "sylhet" ? "সিলেটের ভিতরে" : "সিলেটের বাহিরে (কুরিয়ার)"}` : null,
+    type === "stationery" ? `ঠিকানা: ${address}` : null,
+    email ? `ইমেইল: ${email}` : null,
+    "প্রোডাক্ট:",
+    ...Object.entries(cart).map(([id,q]) => { const p = PRODUCTS.find(x => x.id === id); return `- ${p.name}${type === "stationery" ? " × " + q : ""} — ৳${p.price*q}`; }),
+    `পণ্যের মোট: ৳${t.subtotal}`,
+    type === "stationery" ? `ডেলিভারি চার্জ: ৳${t.delivery}` : null,
+    `সর্বমোট: ৳${t.total}`,
+    `পেমেন্ট: ${pay === "cod" ? "ক্যাশ অন ডেলিভারি" : "মোবাইল ব্যাংকিং"}`
+  ].filter(Boolean).join("\n");
+  document.getElementById("modalBody").innerHTML = `
+    <h3>✓ অর্ডার সম্পন্ন হয়েছে</h3>
+    <p>নিচের অর্ডার তথ্যটি কপি করে সংরক্ষণ করুন। অর্ডার নম্বরটি ডেলিভারি ও পেমেন্টের সময় লাগবে।</p>
+    <pre style="white-space:pre-wrap;background:#f7f5ef;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:inherit;font-size:15px">${lines.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre>
+    <button class="btn btn-primary" id="copyOrder" style="margin-top:16px;width:100%;justify-content:center">অর্ডার তথ্য কপি করুন</button>`;
+  openModal();
+  document.getElementById("copyOrder").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(lines); toast("✓ অর্ডার তথ্য কপি হয়েছে"); }
+    catch(e) { toast("কপি করা যায়নি, তথ্যটি নিজে সংরক্ষণ করুন"); }
+  });
+  cart = {}; saveCart();
+  document.getElementById("cartCount").textContent = 0;
+});
+document.getElementById("burger").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
+render();
+</script>
+</body>
+</html>
