@@ -276,6 +276,11 @@ body.locked{overflow:hidden}
 }
 .hero-grid{grid-template-columns:1fr}
 .hero .lead{max-width:760px}
+#shop{padding-top:8px}
+.page-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 22px}
+.filter-box{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.filter-box select{font:inherit;font-weight:700;padding:11px 40px 11px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+@media(max-width:680px){.page-top{flex-direction:column;align-items:stretch}.filter-box{justify-content:space-between}.filter-box select{flex:1}}
 </style>
 </head>
 <body>
@@ -288,198 +293,31 @@ body.locked{overflow:hidden}
       <a href="index.html">হোম</a>
       <a href="stationery.html">স্টেশনারি</a>
       <a href="#shop">ডিজিটাল প্রোডাক্ট</a>
-      <a href="#how">কীভাবে কিনবেন</a>
-      <a href="#faq">জিজ্ঞাসা</a>
-      <a href="#contact">ব্যবসার তথ্য</a>
     </nav>
     <button class="cart-btn" id="openCart">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="badge"><i></i> ডিজিটাল প্রোডাক্ট · PixelPata</span>
-        <h1>রেডি টেমপ্লেট,<br><span class="hl">ডাউনলোড করেই</span><br>কাজ শুরু করুন</h1>
-        <p class="lead">ছোট ব্যবসা, ফেসবুক শপ ও ক্রিয়েটরদের জন্য বাংলায় তৈরি ডিজিটাল টেমপ্লেট — পোস্ট ডিজাইন, ইনভয়েস, দোকানের হিসাব, বাচ্চাদের ওয়ার্কশিট আর CV।</p>
-        <div class="switch-row">
-          <a class="btn btn-ghost" href="stationery.html">✏️ স্টেশনারি প্রোডাক্ট</a>
-          <a class="btn btn-primary" href="#shop">💻 ডিজিটাল প্রোডাক্ট</a>
-        </div>
-        <div class="hero-points">
-          <span>ডিজিটাল ডেলিভারি</span>
-          <span>নিজে এডিট করা যায়</span>
-          <span>বাংলা সাপোর্ট</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="trust">
-    <div class="wrap trust-grid">
-      <div class="trust-card"><span class="ic">⚡</span><div><b>ডিজিটাল ডেলিভারি</b><p>পেমেন্ট নিশ্চিত হওয়ার পর ডাউনলোড লিংক পাঠিয়ে দেওয়া হয়।</p></div></div>
-      <div class="trust-card"><span class="ic">✏️</span><div><b>নিজে এডিট করুন</b><p>নাম, দাম, ছবি — সব নিজের মতো বদলে নিন।</p></div></div>
-      <div class="trust-card"><span class="ic">🇧🇩</span><div><b>বাংলায় তৈরি</b><p>বাংলাদেশের ব্যবসার ধরন বুঝে বানানো টেমপ্লেট।</p></div></div>
-      <div class="trust-card"><span class="ic">💬</span><div><b>বাংলা সাপোর্ট</b><p>ব্যবহারে সমস্যা হলে অর্ডার নম্বরসহ যোগাযোগ করুন।</p></div></div>
-    </div>
-  </div>
-
   <section id="shop">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Digital Shop · ডিজিটাল শপ</div>
         <h2>আমাদের ডিজিটাল প্রোডাক্ট</h2>
-        <p>প্রতিটি প্রোডাক্ট একবার কিনলেই নিজের ব্যবসার জন্য বারবার ব্যবহার করতে পারবেন।</p>
       </div>
-      <div class="filters" id="filters"></div>
+      <div class="page-top">
+        <div class="switch-row" style="margin-top:0">
+          <a class="btn btn-ghost" href="stationery.html">✏️ স্টেশনারি প্রোডাক্ট</a>
+          <a class="btn btn-primary" href="digital.html">💻 ডিজিটাল প্রোডাক্ট</a>
+        </div>
+        <label class="filter-box">ক্যাটাগরি
+          <select id="catFilter" aria-label="ক্যাটাগরি ফিল্টার"></select>
+        </label>
+      </div>
       <div class="grid" id="productGrid"></div>
-
-      <div class="bundle" id="bundle">
-        <div>
-          <div class="kicker" style="color:var(--amber)">Complete Bundle · বান্ডল অফার</div>
-          <h3>সব ৫টি ডিজিটাল প্রোডাক্ট একসাথে</h3>
-          <p>ফেসবুক শপ কিট, বিজনেস ডকুমেন্ট, হিসাবের শিট, বাচ্চাদের ওয়ার্কশিট ও CV প্যাক — আলাদা কিনলে ৳১,৬৪৫, বান্ডলে মাত্র ৳৯৯৯।</p>
-        </div>
-        <div class="bundle-box">
-          <div><span class="old">৳১,৬৪৫</span> <span class="price">৳৯৯৯</span></div>
-          <button class="btn btn-primary" data-add="bundle" style="margin-top:14px">বান্ডল কার্টে যোগ করুন</button>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">How to buy</div>
-        <h2>কীভাবে কিনবেন</h2>
-        <p>কোনো কুরিয়ার বা ডেলিভারি চার্জ নেই — সবই ডিজিটাল ফাইল।</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="num">১</div><h3>প্রোডাক্ট বেছে অর্ডার করুন</h3><p>কার্টে প্রোডাক্ট যোগ করে নাম ও মোবাইল নম্বর দিয়ে অর্ডার তথ্য তৈরি করুন।</p></div>
-        <div class="step"><div class="num">২</div><h3>পেমেন্ট করুন</h3><p>অর্ডার নিশ্চিত হলে পেমেন্টের নির্দেশনা দেওয়া হবে। মোবাইল ব্যাংকিংয়ে পেমেন্ট করা যাবে।</p></div>
-        <div class="step"><div class="num">৩</div><h3>ডাউনলোড লিংক পান</h3><p>পেমেন্ট নিশ্চিত হওয়ার পর আপনার মোবাইল নম্বর বা ইমেইলে ডাউনলোড লিংক পাঠিয়ে দেওয়া হবে।</p></div>
-      </div>
-      <div class="pay-note"><b>পেমেন্ট:</b> অর্ডার নিশ্চিত হওয়ার পর পেমেন্টের নির্দেশনা দেওয়া হবে। পেমেন্টের আগে অর্ডার নম্বর ও মোট টাকার পরিমাণ মিলিয়ে নিন।</div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">FAQ</div>
-        <h2>সাধারণ জিজ্ঞাসা</h2>
-      </div>
-      <div class="faq">
-        <details><summary>এগুলো কি ফিজিক্যাল প্রোডাক্ট?</summary><p>না। এগুলো ডিজিটাল ফাইল (PDF, Excel/Google Sheets ও editable টেমপ্লেট)। পেমেন্টের পর ডাউনলোড লিংক দেওয়া হয়। খাতা-কলমের মতো ফিজিক্যাল স্টেশনারি পাবেন আমাদের <a href="stationery.html" style="color:var(--green);font-weight:700">স্টেশনারি পেজে</a>।</p></details>
-        <details><summary>টেমপ্লেট এডিট করতে কি ডিজাইনার লাগবে?</summary><p>না। প্রতিটি প্রোডাক্টের সঙ্গে সহজ বাংলা নির্দেশনা থাকে। নাম, দাম ও ছবি বদলানো মোবাইল বা কম্পিউটার থেকেই করা যায়।</p></details>
-        <details><summary>একবার কিনলে কতদিন ব্যবহার করতে পারব?</summary><p>একবার কিনলেই ফাইলটি আপনার। নিজের একটি ব্যবসার জন্য যতবার খুশি ব্যবহার করতে পারবেন। তবে ফাইলটি অন্যের কাছে বিক্রি বা ফ্রি বিতরণ করা যাবে না।</p></details>
-        <details><summary>পেমেন্ট কীভাবে করব?</summary><p>অর্ডার নিশ্চিত হওয়ার পর পেমেন্টের নির্দেশনা দেওয়া হবে। মোবাইল ব্যাংকিংয়ে পেমেন্ট করা যাবে।</p></details>
-        <details><summary>ডাউনলোড লিংক না পেলে কী হবে?</summary><p>পেমেন্টের পর সাধারণত কিছুক্ষণের মধ্যেই লিংক পাঠানো হয়। না পেলে অর্ডার নম্বরসহ যোগাযোগ করুন, আবার পাঠিয়ে দেওয়া হবে।</p></details>
-        <details><summary>রিফান্ড পাওয়া যাবে কি?</summary><p>ডিজিটাল ফাইল ডাউনলোড করার পর সাধারণত রিফান্ড হয় না। তবে ডুপ্লিকেট পেমেন্ট হলে বা আমাদের পক্ষ থেকে ফাইল সরবরাহ করা না গেলে পুরো টাকা ফেরত দেওয়া হবে।</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">About · Business</div>
-        <h2>PixelPata সম্পর্কে</h2>
-      </div>
-      <div class="about-grid">
-        <div class="panel">
-          <h3>স্টেশনারি ও ডিজিটাল প্রোডাক্ট একসাথে</h3>
-          <p>PixelPata (পিক্সেলপাতা) টিলাগড়, সিলেটের স্টেশনারি দোকান। দোকানের পাশাপাশি ছোট ব্যবসা ও ক্রিয়েটরদের জন্য বাংলায় রেডি ডিজিটাল টেমপ্লেটও তৈরি করে।</p>
-          <ul>
-            <li>সব টেমপ্লেট আমাদের নিজেদের তৈরি</li>
-            <li>বাংলা নির্দেশনাসহ প্রতিটি প্রোডাক্ট</li>
-            <li>স্টেশনারি আইটেমে সারা দেশে অনলাইন ডেলিভারি</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>ব্যবসার তথ্য</h3>
-          <div class="contact-line"><b>ব্যবসার নাম</b><span>PixelPata (পিক্সেলপাতা)</span></div>
-          <div class="contact-line"><b>ব্যবসার ধরন</b><span>Stationery Retail &amp; Digital Products</span></div>
-          <div class="contact-line"><b>অবস্থান</b><span>টিলাগড়, সিলেট</span></div>
-          <div class="contact-line"><b>ডেলিভারি</b><span>ডিজিটাল ডাউনলোড</span></div>
-          <div class="contact-line"><b>অর্ডার</b><span>ওয়েবসাইটের কার্ট ও অর্ডার ফর্মের মাধ্যমে</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="policies">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">Policies</div>
-        <h2>শর্তাবলি ও নীতিমালা</h2>
-      </div>
-      <div class="policy-grid">
-        <div class="policy" id="terms">
-          <h3>Terms &amp; Conditions</h3>
-          <ul>
-            <li>সব ডিজিটাল প্রোডাক্ট ফাইল আকারে দেওয়া হয়; ফিজিক্যাল ডেলিভারি নেই।</li>
-            <li>কেনা ফাইল শুধু নিজের একটি ব্যবসা/ব্যক্তিগত কাজে ব্যবহার করা যাবে।</li>
-            <li>ফাইল পুনঃবিক্রি, ফ্রি বিতরণ বা অন্যের নামে প্রকাশ করা নিষেধ।</li>
-            <li>দাম পরিবর্তন হতে পারে; অর্ডারের সময়ের দামই প্রযোজ্য।</li>
-          </ul>
-        </div>
-        <div class="policy" id="refund">
-          <h3>Refund Policy</h3>
-          <ul>
-            <li>ডাউনলোড সম্পন্ন হওয়ার পর ডিজিটাল প্রোডাক্টে সাধারণত রিফান্ড হয় না।</li>
-            <li>ডুপ্লিকেট পেমেন্ট হলে অতিরিক্ত টাকা ফেরত দেওয়া হবে।</li>
-            <li>আমাদের পক্ষ থেকে ফাইল সরবরাহ করা না গেলে পুরো টাকা ফেরত।</li>
-            <li>ফাইলে ত্রুটি থাকলে ঠিক করে আবার পাঠানো হবে।</li>
-          </ul>
-        </div>
-        <div class="policy" id="privacy">
-          <h3>Privacy Policy</h3>
-          <ul>
-            <li>অর্ডারের জন্য শুধু নাম, মোবাইল নম্বর ও ইমেইল (ঐচ্ছিক) নেওয়া হয়।</li>
-            <li>এই তথ্য শুধু অর্ডার ডেলিভারি ও সাপোর্টের জন্য ব্যবহার হয়।</li>
-            <li>আপনার তথ্য তৃতীয় পক্ষের কাছে বিক্রি করা হয় না।</li>
-            <li>আমরা কার্ডের তথ্য সংরক্ষণ করি না।</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="logo en" href="index.html"><span class="logo-mark">P</span><span>PixelPata<small style="color:#9db8ab">পিক্সেলপাতা</small></span></a>
-        <p>টিলাগড়, সিলেটের স্টেশনারি দোকান ও ডিজিটাল টেমপ্লেট স্টোর।</p>
-      </div>
-      <div>
-        <h4>প্রোডাক্ট</h4>
-        <ul>
-          <li><a href="stationery.html">স্টেশনারি প্রোডাক্ট</a></li>
-          <li><a href="#shop">ডিজিটাল প্রোডাক্ট</a></li>
-          <li><a href="#bundle">Complete Bundle</a></li>
-          <li><a href="#faq">সাধারণ জিজ্ঞাসা</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>তথ্য</h4>
-        <ul>
-          <li><a href="#terms">Terms &amp; Conditions</a></li>
-          <li><a href="#refund">Refund Policy</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#contact">ব্যবসার তথ্য</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="copy">
-      <span>© 2026 PixelPata (পিক্সেলপাতা) · টিলাগড়, সিলেট</span>
-    </div>
-  </div>
-</footer>
 
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="কার্ট">
@@ -540,15 +378,10 @@ try { cart = JSON.parse(localStorage.getItem("pixelpata_digital_cart") || "[]");
 cart = cart.filter(id => PRODUCTS.find(p => p.id === id));
 let activeCat = "সব";
 const grid = document.getElementById("productGrid");
-const filtersEl = document.getElementById("filters");
+const catFilter = document.getElementById("catFilter");
 const cats = ["সব", ...new Set(PRODUCTS.map(p => p.cat))];
-filtersEl.innerHTML = cats.map(c => `<button class="chip${c===activeCat?' active':''}" data-cat="${c}">${c}</button>`).join("");
-filtersEl.addEventListener("click", e => {
-  const b = e.target.closest("[data-cat]"); if(!b) return;
-  activeCat = b.dataset.cat;
-  filtersEl.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x.dataset.cat === activeCat));
-  renderProducts();
-});
+catFilter.innerHTML = cats.map(c => `<option value="${c}">${c === "সব" ? "সব প্রোডাক্ট" : c}</option>`).join("");
+catFilter.addEventListener("change", () => { activeCat = catFilter.value; renderProducts(); });
 function renderProducts(){
   const list = PRODUCTS.filter(p => activeCat === "সব" || p.cat === activeCat);
   grid.innerHTML = list.map(p => `
