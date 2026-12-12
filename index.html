@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelPata — পিক্সেলপাতা | রেডি ডিজিটাল টেমপ্লেট</title>
+<meta name="description" content="বাংলাদেশের ছোট ব্যবসা ও ক্রিয়েটরদের জন্য রেডি ডিজিটাল টেমপ্লেট — ফেসবুক শপ পোস্ট, ইনভয়েস, দোকানের হিসাবের শিট, বাচ্চাদের ওয়ার্কশিট ও CV টেমপ্লেট।">
+<meta property="og:title" content="PixelPata — পিক্সেলপাতা">
+<meta property="og:description" content="বাংলাদেশের ছোট ব্যবসা ও ক্রিয়েটরদের জন্য রেডি ডিজিটাল টেমপ্লেট।">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b7a55'/%3E%3Cpath d='M18 46V18h14a10 10 0 0 1 0 20h-8v8z' fill='white'/%3E%3Ccircle cx='45' cy='45' r='5' fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10231c; --muted:#5b6f67; --bg:#f7f5ef; --card:#fff; --line:#e3e0d4;
+  --green:#0b7a55; --green-d:#075c40; --amber:#ffb020; --coral:#ff6b4a; --violet:#6c5ce7; --blue:#2477c9;
+  --radius:20px; --shadow:0 18px 45px rgba(16,35,28,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.en{font-family:"Plus Jakarta Sans","Hind Siliguri",sans-serif}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px;position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;right:7px;bottom:7px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15.5px}
+.nav nav a:hover{color:var(--green)}
+.cart-btn{margin-left:6px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.cart-count{background:var(--amber);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 5px}
+.burger{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;height:42px;font-size:20px}
+
+/* hero */
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#cdeeda 0%,transparent 65%);top:-220px;right:-140px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;position:relative}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#e2f3ea;color:var(--green-d);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.18;font-weight:700;margin:18px 0 14px}
+h1 .hl{color:var(--green);position:relative;white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:#ffe1a1;z-index:-1;border-radius:4px}
+.lead{font-size:18.5px;color:var(--muted);max-width:540px}
+.hero-cta{display:flex;gap:14px;margin:28px 0 22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 26px;font-weight:700;font-size:16.5px;border:2px solid transparent;transition:.18s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-d);transform:translateY(-1px)}
+.btn-ghost{background:#fff;border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green-d)}
+.hero-points{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:15px}
+.hero-points span::before{content:"✓ ";color:var(--green);font-weight:800}
+
+/* hero preview collage */
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+.mini b{font-size:19px;line-height:1.35}
+.mini small{font-weight:600;opacity:.85}
+.mini .tag{align-self:flex-start;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:700}
+.m1{background:linear-gradient(140deg,#0b7a55,#0aa06e);color:#fff;transform:rotate(-1.4deg)}
+.m2{background:linear-gradient(140deg,#ffb020,#ff8a3d);color:#3a2400;transform:rotate(1.2deg);margin-top:26px}
+.m3{background:#fff;border:1px solid var(--line);transform:rotate(1deg)}
+.m4{background:linear-gradient(140deg,#6c5ce7,#8e7bff);color:#fff;transform:rotate(-1.2deg);margin-top:26px}
+.mini .lines{margin-top:12px;display:grid;gap:7px}
+.mini .lines i{height:8px;border-radius:99px;background:currentColor;opacity:.28}
+.mini .lines i:nth-child(2){width:72%}.mini .lines i:nth-child(3){width:48%}
+
+/* trust strip */
+.trust{padding:26px 0 8px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:13px;align-items:flex-start}
+.trust-card .ic{font-size:24px;line-height:1}
+.trust-card b{display:block;font-size:16px}
+.trust-card p{color:var(--muted);font-size:14px;line-height:1.5}
+
+/* sections */
+section{padding:58px 0 10px}
+.sec-head{max-width:680px;margin-bottom:30px}
+.kicker{color:var(--green);font-weight:800;letter-spacing:.04em;font-size:14px;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin:6px 0 8px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* filters + products */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{height:196px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;top:-80px}
+.thumb .cat{align-self:flex-start;background:rgba(255,255,255,.9);color:var(--ink);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 12px;position:relative;z-index:1}
+.thumb .mock{background:rgba(255,255,255,.94);border-radius:14px;padding:14px 16px;position:relative;z-index:1;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.thumb .mock b{font-size:16.5px;line-height:1.35;display:block}
+.thumb .mock small{color:var(--muted);font-weight:600}
+.t-green{background:linear-gradient(140deg,#0b7a55,#0aa06e)}
+.t-amber{background:linear-gradient(140deg,#ffb020,#ff8a3d)}
+.t-blue{background:linear-gradient(140deg,#2477c9,#3fa7e0)}
+.t-coral{background:linear-gradient(140deg,#ff6b4a,#ff9472)}
+.t-violet{background:linear-gradient(140deg,#6c5ce7,#9a86ff)}
+.t-dark{background:linear-gradient(140deg,#10231c,#1d4636)}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:20px;line-height:1.35}
+.card-body p{color:var(--muted);font-size:15px;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted)}
+.meta span{background:#f1efe6;border-radius:8px;padding:2px 9px}
+.price-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+.price{font-size:25px;font-weight:800}
+.old{color:var(--muted);text-decoration:line-through;font-weight:600}
+.off{background:#ffe9e3;color:#c2410c;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.card-actions{display:flex;gap:10px;margin-top:12px}
+.btn-add{flex:1;background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:15.5px}
+.btn-add:hover{background:var(--green-d)}
+.btn-add.added{background:var(--ink)}
+.btn-detail{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700;font-size:15.5px}
+.btn-detail:hover{border-color:var(--green);color:var(--green-d)}
+
+/* bundle banner */
+.bundle{margin-top:34px;background:linear-gradient(120deg,#10231c,#14532d);color:#fff;border-radius:26px;padding:38px;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+.bundle h3{font-size:30px;line-height:1.3}
+.bundle p{color:#c9ddd2;margin-top:8px;max-width:560px}
+.bundle .price{color:#fff;font-size:38px}
+.bundle .old{color:#9db8ab}
+.bundle-box{text-align:right}
+.bundle .btn-primary{background:var(--amber);color:var(--ink)}
+.bundle .btn-primary:hover{background:#ffc14d}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .num{width:46px;height:46px;border-radius:14px;background:#e2f3ea;color:var(--green-d);font-weight:800;font-size:20px;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15.5px}
+.pay-note{margin-top:20px;background:#fff7e0;border:1px solid #f3dd9a;border-radius:16px;padding:18px 22px;font-size:15.5px}
+.pay-note b{color:#8a5a00}
+
+/* faq */
+.faq{max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15.5px}
+
+/* about / contact */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.panel h3{font-size:22px;margin-bottom:10px}
+.panel p{color:var(--muted);font-size:16px}
+.panel ul{margin:14px 0 0 20px;color:var(--muted);font-size:15.5px}
+.contact-line{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.contact-line:last-of-type{border-bottom:0}
+.contact-line b{min-width:96px}
+.wa-btn{display:inline-flex;gap:9px;align-items:center;background:#22c15e;color:#fff;font-weight:800;border-radius:999px;padding:13px 24px;margin-top:18px;font-size:16px}
+.wa-btn:hover{background:#1aa34e}
+
+/* policies */
+.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.policy{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.policy h3{font-size:19px;margin-bottom:10px}
+.policy p,.policy li{color:var(--muted);font-size:14.5px}
+.policy ul{margin-left:18px;display:grid;gap:6px}
+
+/* footer */
+footer{margin-top:70px;background:var(--ink);color:#c9ddd2;padding:52px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+footer .logo{color:#fff}
+footer p{font-size:15px;margin-top:12px;max-width:380px}
+footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:9px;font-size:15px}
+footer a:hover{color:var(--amber)}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:20px;font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(10,25,19,.55);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:.28s;display:flex;flex-direction:column;box-shadow:-18px 0 45px rgba(0,0,0,.2)}
+.drawer.show{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:21px}
+.x{border:0;background:#f1efe6;width:38px;height:38px;border-radius:50%;font-size:18px}
+.drawer-body{flex:1;overflow:auto;padding:20px 22px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.cart-item .dot{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff;font-size:22px}
+.cart-item b{line-height:1.35;display:block}
+.cart-item small{color:var(--muted);font-weight:600}
+.remove{border:0;background:none;color:#c2410c;font-weight:700;font-size:13.5px;padding:0}
+.empty{text-align:center;color:var(--muted);padding:44px 10px}
+.empty .big{font-size:46px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15.5px;background:#fff}
+.field input:focus,.field select:focus{outline:2px solid #bfe6d4;border-color:var(--green)}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 22px}
+.total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:14px}
+.checkout{width:100%;background:var(--green);color:#fff;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800}
+.checkout:hover{background:var(--green-d)}
+.checkout:disabled{background:#b9c6c0;cursor:not-allowed}
+.small-note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:10px}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px}
+.modal.show{display:grid}
+.modal-card{background:#fff;border-radius:24px;max-width:640px;width:100%;max-height:90dvh;overflow:auto;padding:32px;position:relative;box-shadow:var(--shadow)}
+.modal-card h3{font-size:26px;line-height:1.3;padding-right:40px}
+.modal-card .x{position:absolute;top:18px;right:18px}
+.modal-card p{color:var(--muted);margin:12px 0}
+.modal-card ul{margin:10px 0 10px 20px;color:var(--muted);display:grid;gap:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:700;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#22c15e;color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+
+@media(max-width:960px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .steps,.policy-grid{grid-template-columns:1fr}
+  .bundle{grid-template-columns:1fr}
+  .bundle-box{text-align:left}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .nav nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--line);gap:14px}
+  .nav nav.open{display:flex}
+  .burger{display:block}
+  .cart-btn{margin-left:10px;padding:9px 14px}
+  .grid{grid-template-columns:1fr}
+  .collage{gap:12px}
+  .mini{min-height:140px;padding:16px}
+  .hero{padding-top:42px}
+  section{padding-top:44px}
+  .bundle{padding:28px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  .float-wa{padding:12px 16px;font-size:15px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"PixelPata","alternateName":"পিক্সেলপাতা","description":"বাংলাদেশের ছোট ব্যবসা ও ক্রিয়েটরদের জন্য রেডি ডিজিটাল টেমপ্লেট","founder":{"@type":"Person","name":"Shamim Ahmed Robin"},"address":{"@type":"PostalAddress","addressLocality":"Sylhet","addressCountry":"BD"},"telephone":"+8801580922245","currenciesAccepted":"BDT"}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo en" href="#top"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
+    <button class="burger" id="burger" aria-label="মেনু">☰</button>
+    <nav id="mainNav">
+      <a href="#shop">শপ</a>
+      <a href="#bundle">বান্ডল অফার</a>
+      <a href="#how">কীভাবে কিনবেন</a>
+      <a href="#faq">জিজ্ঞাসা</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+    <button class="cart-btn" id="openCart">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i></i> ডিজিটাল প্রোডাক্ট স্টোর · বাংলাদেশ</span>
+        <h1>রেডি টেমপ্লেট,<br><span class="hl">ডাউনলোড করেই</span><br>কাজ শুরু করুন</h1>
+        <p class="lead">ছোট ব্যবসা, ফেসবুক শপ ও ক্রিয়েটরদের জন্য বাংলায় তৈরি ডিজিটাল টেমপ্লেট — পোস্ট ডিজাইন, ইনভয়েস, দোকানের হিসাব, বাচ্চাদের ওয়ার্কশিট আর CV। ডিজাইনার ছাড়াই নিজে এডিট করুন।</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#shop">প্রোডাক্ট দেখুন →</a>
+          <a class="btn btn-ghost" href="#bundle">সব একসাথে ৳৯৯৯</a>
+        </div>
+        <div class="hero-points">
+          <span>ইনস্ট্যান্ট ডেলিভারি</span>
+          <span>নিজে এডিট করা যায়</span>
+          <span>বাংলা সাপোর্ট</span>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="mini m1"><span class="tag">ফেসবুক শপ</span><div><b>ঈদ অফার<br>৫০% পর্যন্ত ছাড়!</b><div class="lines"><i></i><i></i><i></i></div></div></div>
+        <div class="mini m2"><span class="tag">বিজনেস ডকুমেন্ট</span><div><b>Invoice<br>৳১২,৫০০</b><div class="lines"><i></i><i></i><i></i></div></div></div>
+        <div class="mini m3"><span class="tag">হিসাবের শিট</span><div><b>আজকের বিক্রি<br>৳৮,৪২০</b><div class="lines"><i></i><i></i><i></i></div></div></div>
+        <div class="mini m4"><span class="tag">বাচ্চাদের শেখা</span><div><b>অ আ ক খ<br>A B C D</b><div class="lines"><i></i><i></i><i></i></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <div class="wrap trust-grid">
+      <div class="trust-card"><span class="ic">⚡</span><div><b>ইনস্ট্যান্ট ডেলিভারি</b><p>পেমেন্ট নিশ্চিত হলেই ডাউনলোড লিংক পাঠিয়ে দেওয়া হয়।</p></div></div>
+      <div class="trust-card"><span class="ic">✏️</span><div><b>নিজে এডিট করুন</b><p>নাম, দাম, ছবি — সব নিজের মতো বদলে নিন।</p></div></div>
+      <div class="trust-card"><span class="ic">🇧🇩</span><div><b>বাংলায় তৈরি</b><p>বাংলাদেশের ব্যবসার ধরন বুঝে বানানো টেমপ্লেট।</p></div></div>
+      <div class="trust-card"><span class="ic">💬</span><div><b>বাংলা সাপোর্ট</b><p>ব্যবহারে সমস্যা হলে WhatsApp-এ সাহায্য পাবেন।</p></div></div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Shop · শপ</div>
+        <h2>আমাদের ডিজিটাল প্রোডাক্ট</h2>
+        <p>প্রতিটি প্রোডাক্ট একবার কিনলেই নিজের ব্যবসার জন্য বারবার ব্যবহার করতে পারবেন। সব দাম বাংলাদেশি টাকায় (BDT)।</p>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="productGrid"></div>
+
+      <div class="bundle" id="bundle">
+        <div>
+          <div class="kicker" style="color:var(--amber)">Launch Bundle · লঞ্চ অফার</div>
+          <h3>সব ৫টি প্রোডাক্ট একসাথে — PixelPata Complete Bundle</h3>
+          <p>ফেসবুক শপ কিট, বিজনেস ডকুমেন্ট, হিসাবের শিট, বাচ্চাদের ওয়ার্কশিট ও CV প্যাক — আলাদা কিনলে ৳১,৬৪৫, বান্ডলে মাত্র ৳৯৯৯।</p>
+        </div>
+        <div class="bundle-box">
+          <div><span class="old">৳১,৬৪৫</span> <span class="price">৳৯৯৯</span></div>
+          <button class="btn btn-primary" data-add="bundle" style="margin-top:14px">বান্ডল কার্টে যোগ করুন</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">How to buy</div>
+        <h2>কীভাবে কিনবেন</h2>
+        <p>কোনো কুরিয়ার বা ডেলিভারি চার্জ নেই — সবই ডিজিটাল ফাইল।</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">১</div><h3>প্রোডাক্ট বেছে অর্ডার করুন</h3><p>কার্টে প্রোডাক্ট যোগ করে নাম ও মোবাইল নম্বর দিন। অর্ডারটি WhatsApp-এ আমাদের কাছে পৌঁছে যাবে।</p></div>
+        <div class="step"><div class="num">২</div><h3>বাংলা QR-এ পেমেন্ট করুন</h3><p>অর্ডার নিশ্চিত করে আমরা পেমেন্টের বাংলা QR পাঠাব। যেকোনো ব্যাংক বা মোবাইল ব্যাংকিং অ্যাপ থেকে স্ক্যান করে পেমেন্ট করুন।</p></div>
+        <div class="step"><div class="num">৩</div><h3>ডাউনলোড লিংক পান</h3><p>পেমেন্ট নিশ্চিত হলেই WhatsApp ও ইমেইলে ডাউনলোড লিংক পাঠিয়ে দেওয়া হবে। ফাইল আপনার কাছেই থেকে যাবে।</p></div>
+      </div>
+      <div class="pay-note"><b>পেমেন্ট মাধ্যম:</b> বাংলা QR (সব ব্যাংক ও মোবাইল ব্যাংকিং অ্যাপ থেকে পেমেন্ট করা যায়)। অর্ডারের সময় পেমেন্টের QR ও নির্দেশনা পাঠিয়ে দেওয়া হয়, পেমেন্টের আগে অর্ডার নম্বরটি মিলিয়ে নিন।</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>সাধারণ জিজ্ঞাসা</h2>
+      </div>
+      <div class="faq">
+        <details><summary>এগুলো কি ফিজিক্যাল প্রোডাক্ট?</summary><p>না। PixelPata-র সব প্রোডাক্ট ডিজিটাল ফাইল (PDF, Excel/Google Sheets ও editable টেমপ্লেট)। পেমেন্টের পর ডাউনলোড লিংক দেওয়া হয়, কোনো কুরিয়ার ডেলিভারি নেই।</p></details>
+        <details><summary>টেমপ্লেট এডিট করতে কি ডিজাইনার লাগবে?</summary><p>না। প্রতিটি প্রোডাক্টের সঙ্গে সহজ বাংলা নির্দেশনা থাকে। নাম, দাম ও ছবি বদলানো মোবাইল বা কম্পিউটার থেকেই করা যায়।</p></details>
+        <details><summary>একবার কিনলে কতদিন ব্যবহার করতে পারব?</summary><p>একবার কিনলেই ফাইলটি আপনার। নিজের একটি ব্যবসার জন্য যতবার খুশি ব্যবহার করতে পারবেন। তবে ফাইলটি অন্যের কাছে বিক্রি বা ফ্রি বিতরণ করা যাবে না।</p></details>
+        <details><summary>পেমেন্ট কীভাবে করব?</summary><p>অর্ডারের পর আমরা বাংলা QR পাঠাব। বিকাশ, নগদ, রকেটসহ যেকোনো ব্যাংক বা মোবাইল ব্যাংকিং অ্যাপ থেকে QR স্ক্যান করে পেমেন্ট করা যায়।</p></details>
+        <details><summary>ডাউনলোড লিংক না পেলে কী হবে?</summary><p>পেমেন্টের পর সাধারণত কিছুক্ষণের মধ্যেই লিংক পাঠানো হয়। না পেলে অর্ডার নম্বরসহ WhatsApp-এ মেসেজ করুন, আবার পাঠিয়ে দেওয়া হবে।</p></details>
+        <details><summary>রিফান্ড পাওয়া যাবে কি?</summary><p>ডিজিটাল ফাইল ডাউনলোড করার পর সাধারণত রিফান্ড হয় না। তবে ডুপ্লিকেট পেমেন্ট হলে বা আমাদের পক্ষ থেকে ফাইল সরবরাহ করা না গেলে পুরো টাকা ফেরত দেওয়া হবে। বিস্তারিত নিচের Refund Policy-তে আছে।</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">About · Contact</div>
+        <h2>PixelPata সম্পর্কে</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>ছোট ব্যবসার জন্য সহজ ডিজিটাল টুল</h3>
+          <p>PixelPata (পিক্সেলপাতা) বাংলাদেশের ছোট ব্যবসা, ফেসবুক শপ ও ক্রিয়েটরদের জন্য বাংলায় রেডি ডিজিটাল টেমপ্লেট তৈরি করে। আমাদের লক্ষ্য — ডিজাইনার বা হিসাবরক্ষক ছাড়াই যেন একজন ছোট ব্যবসায়ী নিজের পোস্ট, ইনভয়েস ও হিসাব নিজেই সামলাতে পারেন।</p>
+          <ul>
+            <li>সব টেমপ্লেট আমাদের নিজেদের তৈরি</li>
+            <li>বাংলা নির্দেশনাসহ প্রতিটি প্রোডাক্ট</li>
+            <li>সিলেট, বাংলাদেশ থেকে পরিচালিত</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>যোগাযোগ করুন</h3>
+          <div class="contact-line"><b>ব্যবসার নাম</b><span>PixelPata (পিক্সেলপাতা)</span></div>
+          <div class="contact-line"><b>মালিক</b><span>Shamim Ahmed Robin</span></div>
+          <div class="contact-line"><b>ঠিকানা</b><span>Sylhet, Bangladesh</span></div>
+          <div class="contact-line"><b>মোবাইল / WhatsApp</b><span>+880 1580-922245</span></div>
+          <div class="contact-line"><b>সাপোর্ট সময়</b><span>প্রতিদিন সকাল ৯টা – রাত ১০টা</span></div>
+          <a class="wa-btn" href="https://wa.me/8801580922245?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20PixelPata%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">💬 WhatsApp-এ মেসেজ করুন</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICIES -->
+  <section id="policies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Policies</div>
+        <h2>শর্তাবলি ও নীতিমালা</h2>
+      </div>
+      <div class="policy-grid">
+        <div class="policy" id="terms">
+          <h3>Terms &amp; Conditions</h3>
+          <ul>
+            <li>সব প্রোডাক্ট ডিজিটাল ফাইল; ফিজিক্যাল ডেলিভারি নেই।</li>
+            <li>কেনা ফাইল শুধু নিজের একটি ব্যবসা/ব্যক্তিগত কাজে ব্যবহার করা যাবে।</li>
+            <li>ফাইল পুনঃবিক্রি, ফ্রি বিতরণ বা অন্যের নামে প্রকাশ করা নিষেধ।</li>
+            <li>দাম বাংলাদেশি টাকায় (BDT) এবং পরিবর্তন হতে পারে; অর্ডারের সময়ের দামই প্রযোজ্য।</li>
+            <li>ভুল তথ্য দিয়ে অর্ডার করলে ডেলিভারিতে দেরি হতে পারে।</li>
+          </ul>
+        </div>
+        <div class="policy" id="refund">
+          <h3>Refund Policy</h3>
+          <ul>
+            <li>ডাউনলোড সম্পন্ন হওয়ার পর ডিজিটাল প্রোডাক্টে সাধারণত রিফান্ড হয় না।</li>
+            <li>ডুপ্লিকেট পেমেন্ট হলে অতিরিক্ত টাকা ফেরত দেওয়া হবে।</li>
+            <li>আমাদের পক্ষ থেকে ফাইল সরবরাহ করা না গেলে পুরো টাকা ফেরত।</li>
+            <li>ফাইলে ত্রুটি থাকলে ঠিক করে আবার পাঠানো হবে।</li>
+            <li>রিফান্ডের জন্য অর্ডার নম্বরসহ WhatsApp-এ যোগাযোগ করুন।</li>
+          </ul>
+        </div>
+        <div class="policy" id="privacy">
+          <h3>Privacy Policy</h3>
+          <ul>
+            <li>অর্ডারের জন্য শুধু নাম, মোবাইল নম্বর ও ইমেইল (ঐচ্ছিক) নেওয়া হয়।</li>
+            <li>এই তথ্য শুধু অর্ডার ডেলিভারি ও সাপোর্টের জন্য ব্যবহার হয়।</li>
+            <li>আপনার তথ্য তৃতীয় পক্ষের কাছে বিক্রি করা হয় না।</li>
+            <li>পেমেন্ট বাংলা QR-এর মাধ্যমে হয়; আমরা কার্ডের তথ্য সংরক্ষণ করি না।</li>
+            <li>তথ্য মুছে ফেলতে চাইলে WhatsApp-এ জানান।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo en" href="#top"><span class="logo-mark">P</span><span>PixelPata<small style="color:#9db8ab">পিক্সেলপাতা</small></span></a>
+        <p>বাংলাদেশের ছোট ব্যবসা ও ক্রিয়েটরদের জন্য রেডি ডিজিটাল টেমপ্লেট। ডাউনলোড করুন, এডিট করুন, কাজ শুরু করুন।</p>
+      </div>
+      <div>
+        <h4>প্রোডাক্ট</h4>
+        <ul>
+          <li><a href="#shop">সব প্রোডাক্ট</a></li>
+          <li><a href="#bundle">Complete Bundle</a></li>
+          <li><a href="#how">কীভাবে কিনবেন</a></li>
+          <li><a href="#faq">সাধারণ জিজ্ঞাসা</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>তথ্য</h4>
+        <ul>
+          <li><a href="#terms">Terms &amp; Conditions</a></li>
+          <li><a href="#refund">Refund Policy</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#contact">যোগাযোগ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 PixelPata (পিক্সেলপাতা) · Sylhet, Bangladesh</span>
+      <span>পেমেন্ট: বাংলা QR · সব দাম BDT-তে</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/8801580922245" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="কার্ট">
+  <div class="drawer-head"><h3>আপনার কার্ট</h3><button class="x" id="closeCart" aria-label="বন্ধ করুন">✕</button></div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <form id="orderForm" style="margin-top:22px">
+      <div class="field"><label for="custName">আপনার নাম *</label><input id="custName" required placeholder="যেমন: রহিম উদ্দিন"></div>
+      <div class="field"><label for="custMobile">মোবাইল নম্বর (WhatsApp) *</label><input id="custMobile" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label for="custEmail">ইমেইল (ঐচ্ছিক, ডাউনলোড লিংকের জন্য)</label><input id="custEmail" type="email" placeholder="you@example.com"></div>
+    </form>
+  </div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
+    <button class="checkout" id="checkoutBtn">অর্ডার করুন (WhatsApp-এ যাবে)</button>
+    <p class="small-note">অর্ডারের পর আমরা বাংলা QR পাঠাব। পেমেন্ট নিশ্চিত হলেই ডাউনলোড লিংক পাবেন।</p>
+  </div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="x" id="closeModal" aria-label="বন্ধ করুন">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA_NUMBER = "8801580922245";
+const PRODUCTS = [
+  {id:"fb-kit", cat:"ফেসবুক শপ", name:"Facebook Shop Seller Kit", bn:"ফেসবুক শপ সেলার কিট", price:499, old:799, theme:"t-green", icon:"🛍️",
+   mock:"ঈদ অফার — ৫০% পর্যন্ত ছাড়", mockSub:"৫০টি রেডি পোস্ট টেমপ্লেট",
+   desc:"ফেসবুক পেজে প্রোডাক্ট পোস্ট, অফার ব্যানার ও প্রাইস ট্যাগের ৫০টি editable টেমপ্লেট। নিজের ছবি ও দাম বসালেই পোস্ট রেডি।",
+   meta:["৫০টি টেমপ্লেট","Editable","বাংলা নির্দেশনা"],
+   inside:["প্রোডাক্ট পোস্ট টেমপ্লেট (২০টি)","অফার ও সেল ব্যানার (১৫টি)","প্রাইস ট্যাগ ও কভার ফটো (১৫টি)","নিজের ছবি-দাম বসানোর বাংলা গাইড"]},
+  {id:"doc-kit", cat:"বিজনেস ডকুমেন্ট", name:"Small Business Document Kit", bn:"বিজনেস ডকুমেন্ট কিট", price:399, old:649, theme:"t-amber", icon:"🧾",
+   mock:"Invoice #1024 — ৳১২,৫০০", mockSub:"ইনভয়েস · কোটেশন · রসিদ",
+   desc:"ইনভয়েস, কোটেশন, মানি রসিদ, প্রাইস লিস্ট ও লেটারহেডের editable টেমপ্লেট। নিজের দোকানের নাম-লোগো বসিয়ে ব্যবহার করুন।",
+   meta:["৫ ধরনের ডকুমেন্ট","Editable","প্রিন্ট-রেডি"],
+   inside:["Invoice টেমপ্লেট (৩টি ডিজাইন)","Quotation টেমপ্লেট","Money Receipt টেমপ্লেট","Price List ও Letterhead","নাম-লোগো বসানোর গাইড"]},
+  {id:"sheet", cat:"হিসাব", name:"দোকানের হিসাবের Sheet", bn:"দোকানের হিসাবের শিট", price:299, old:499, theme:"t-blue", icon:"📊",
+   mock:"আজকের বিক্রি ৳৮,৪২০", mockSub:"বিক্রি · স্টক · বাকি · খরচ",
+   desc:"দৈনিক বিক্রি, স্টক, বাকি ও খরচের হিসাবের বাংলা Excel/Google Sheets। মোবাইল থেকেই প্রতিদিনের হিসাব রাখুন।",
+   meta:["Excel + Google Sheets","বাংলা","মোবাইলে চলবে"],
+   inside:["দৈনিক বিক্রির শিট","স্টক হিসাবের শিট","বাকির খাতা শিট","খরচের হিসাব ও মাসিক সারাংশ"]},
+  {id:"kids", cat:"বাচ্চাদের শেখা", name:"Kids Learning Printable Bundle", bn:"বাচ্চাদের লার্নিং প্রিন্টেবল", price:249, old:399, theme:"t-coral", icon:"🎨",
+   mock:"অ আ ক খ · A B C D", mockSub:"ওয়ার্কশিট ও কালারিং পেজ",
+   desc:"বাংলা ও ইংরেজি বর্ণমালা, সংখ্যা, tracing ও coloring worksheet-এর printable PDF বান্ডল। প্রিন্ট করে বাচ্চাকে অনুশীলন করান।",
+   meta:["Printable PDF","বাংলা + ইংরেজি","A4 সাইজ"],
+   inside:["বাংলা বর্ণমালা ওয়ার্কশিট","ইংরেজি Alphabet ওয়ার্কশিট","সংখ্যা শেখার পেজ","Coloring পেজ (২০টি)"]},
+  {id:"cv", cat:"ক্যারিয়ার", name:"CV Template Pack", bn:"CV টেমপ্লেট প্যাক", price:199, old:349, theme:"t-violet", icon:"📄",
+   mock:"CV — Shamim Ahmed Robin", mockSub:"বাংলা + ইংরেজি ফরম্যাট",
+   desc:"চাকরির আবেদনের জন্য আধুনিক CV ও cover letter টেমপ্লেট, বাংলা ও ইংরেজি দুই ফরম্যাটেই। নিজের তথ্য বসালেই তৈরি।",
+   meta:["বাংলা + ইংরেজি","Editable","Cover Letterসহ"],
+   inside:["CV টেমপ্লেট (৪টি ডিজাইন)","Cover Letter টেমপ্লেট","বাংলা ও ইংরেজি সংস্করণ","তথ্য বসানোর গাইড"]},
+  {id:"bundle", cat:"বান্ডল", name:"PixelPata Complete Bundle", bn:"কমপ্লিট বান্ডল (সব ৫টি)", price:999, old:1645, theme:"t-dark", icon:"🎁",
+   mock:"সব প্রোডাক্ট একসাথে ৳৯৯৯", mockSub:"আলাদা কিনলে ৳১,৬৪৫",
+   desc:"উপরের সব ৫টি প্রোডাক্ট একসাথে লঞ্চ অফারে। ফেসবুক শপ কিট, ডকুমেন্ট কিট, হিসাবের শিট, বাচ্চাদের ওয়ার্কশিট ও CV প্যাক।",
+   meta:["৫টি প্রোডাক্ট","সবচেয়ে সাশ্রয়ী","লঞ্চ অফার"],
+   inside:["Facebook Shop Seller Kit","Small Business Document Kit","দোকানের হিসাবের Sheet","Kids Learning Printable Bundle","CV Template Pack"]}
+];
+const bnNum = n => "৳" + n.toLocaleString("en-IN").replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+let cart = JSON.parse(localStorage.getItem("pixelpata_cart") || "[]");
+let activeCat = "সব";
+
+const grid = document.getElementById("productGrid");
+const filtersEl = document.getElementById("filters");
+const cats = ["সব", ...new Set(PRODUCTS.map(p => p.cat))];
+filtersEl.innerHTML = cats.map(c => `<button class="chip${c===activeCat?' active':''}" data-cat="${c}">${c}</button>`).join("");
+filtersEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if(!b) return;
+  activeCat = b.dataset.cat;
+  filtersEl.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x.dataset.cat === activeCat));
+  renderProducts();
+});
+
+function renderProducts(){
+  const list = PRODUCTS.filter(p => activeCat === "সব" || p.cat === activeCat);
+  grid.innerHTML = list.map(p => `
+    <article class="card">
+      <div class="thumb ${p.theme}">
+        <span class="cat">${p.cat}</span>
+        <div class="mock"><b>${p.mock}</b><small>${p.mockSub}</small></div>
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="meta">${p.meta.map(m => `<span>${m}</span>`).join("")}</div>
+        <div class="price-row"><span class="price">${bnNum(p.price)}</span><span class="old">${bnNum(p.old)}</span><span class="off">${Math.round((1-p.price/p.old)*100)}% ছাড়</span></div>
+        <div class="card-actions">
+          <button class="btn-add${cart.includes(p.id)?' added':''}" data-add="${p.id}">${cart.includes(p.id)?'✓ কার্টে আছে':'কার্টে যোগ করুন'}</button>
+          <button class="btn-detail" data-detail="${p.id}">বিস্তারিত</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function saveCart(){ localStorage.setItem("pixelpata_cart", JSON.stringify(cart)); }
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function addToCart(id){
+  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
+  if(cart.includes(id)){ openDrawer(); return; }
+  cart.push(id); saveCart(); renderCart(); renderProducts();
+  toast(`✓ ${p.bn} কার্টে যোগ হয়েছে`);
+}
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if(add){ addToCart(add.dataset.add); return; }
+  const det = e.target.closest("[data-detail]");
+  if(det){ showDetail(det.dataset.detail); return; }
+  const rem = e.target.closest("[data-remove]");
+  if(rem){
+    cart = cart.filter(x => x !== rem.dataset.remove);
+    saveCart(); renderCart(); renderProducts();
+  }
+});
+
+function renderCart(){
+  document.getElementById("cartCount").textContent = cart.length;
+  const box = document.getElementById("cartItems");
+  if(!cart.length){
+    box.innerHTML = `<div class="empty"><div class="big">🛒</div><p>কার্ট খালি।<br>শপ থেকে প্রোডাক্ট যোগ করুন।</p></div>`;
+  } else {
+    box.innerHTML = cart.map(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      return `<div class="cart-item">
+        <div class="dot ${p.theme}">${p.icon}</div>
+        <div style="flex:1"><b>${p.name}</b><small>${p.bn} · ডিজিটাল ডাউনলোড</small><br>
+        <button class="remove" data-remove="${p.id}">সরিয়ে ফেলুন</button></div>
+        <b>${bnNum(p.price)}</b></div>`;
+    }).join("");
+  }
+  const total = cart.reduce((s,id) => s + PRODUCTS.find(x => x.id === id).price, 0);
+  document.getElementById("cartTotal").textContent = bnNum(total);
+  document.getElementById("checkoutBtn").disabled = !cart.length;
+}
+
+const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+function openDrawer(){ drawer.classList.add("show"); overlay.classList.add("show"); }
+function closeDrawer(){ drawer.classList.remove("show"); overlay.classList.remove("show"); }
+document.getElementById("openCart").addEventListener("click", openDrawer);
+document.getElementById("closeCart").addEventListener("click", closeDrawer);
+overlay.addEventListener("click", closeDrawer);
+
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+  const name = document.getElementById("custName").value.trim();
+  const mobile = document.getElementById("custMobile").value.trim();
+  const email = document.getElementById("custEmail").value.trim();
+  if(!name || !mobile){ toast("নাম ও মোবাইল নম্বর দিন"); return; }
+  if(!/^01[3-9]\d{8}$/.test(mobile.replace(/[\s-]/g,""))){ toast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন"); return; }
+  const orderId = "PP-" + Date.now().toString().slice(-6);
+  const items = cart.map(id => PRODUCTS.find(x => x.id === id));
+  const total = items.reduce((s,p) => s + p.price, 0);
+  const lines = [
+    "আসসালামু আলাইকুম, PixelPata থেকে অর্ডার করতে চাই।",
+    `অর্ডার নম্বর: ${orderId}`,
+    `নাম: ${name}`,
+    `মোবাইল: ${mobile}`,
+    email ? `ইমেইল: ${email}` : null,
+    "প্রোডাক্ট:",
+    ...items.map(p => `- ${p.name} (${p.bn}) — ৳${p.price}`),
+    `সর্বমোট: ৳${total}`,
+    "পেমেন্টের বাংলা QR পাঠান।"
+  ].filter(Boolean).join("\n");
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`, "_blank");
+  toast("অর্ডার WhatsApp-এ পাঠানো হচ্ছে…");
+});
+
+const modal = document.getElementById("modal");
+function showDetail(id){
+  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
+  document.getElementById("modalBody").innerHTML = `
+    <span class="badge"><i></i> ${p.cat}</span>
+    <h3 style="margin-top:12px">${p.name}</h3>
+    <p>${p.desc}</p>
+    <b>ভেতরে যা যা আছে:</b>
+    <ul>${p.inside.map(i => `<li>${i}</li>`).join("")}</ul>
+    <p><b>ডেলিভারি:</b> পেমেন্ট নিশ্চিত হওয়ার পর WhatsApp/ইমেইলে ডাউনলোড লিংক।<br>
+    <b>লাইসেন্স:</b> নিজের একটি ব্যবসা/ব্যক্তিগত কাজে বারবার ব্যবহার করা যাবে; পুনঃবিক্রি বা বিতরণ নয়।</p>
+    <div class="price-row"><span class="price">${bnNum(p.price)}</span><span class="old">${bnNum(p.old)}</span></div>
+    <button class="btn btn-primary" data-add="${p.id}" style="margin-top:16px;width:100%;justify-content:center">কার্টে যোগ করুন</button>`;
+  modal.classList.add("show");
+}
+document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("show"));
+modal.addEventListener("click", e => { if(e.target === modal) modal.classList.remove("show"); });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeDrawer(); modal.classList.remove("show"); } });
+
+document.getElementById("burger").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
+document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => document.getElementById("mainNav").classList.remove("open")));
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
