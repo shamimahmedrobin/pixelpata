@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PixelPata — পিক্সেলপাতা | খাতা, কলম ও স্টেশনারি · টিলাগড়, সিলেট</title>
-<meta name="description" content="টিলাগড়, সিলেটের স্টেশনারি দোকান PixelPata — খাতা, কলম, পেন্সিল, জ্যামিতি বক্স, রঙ পেন্সিলসহ স্কুল ও অফিসের সব স্টেশনারি। অনলাইন ডেলিভারি সারা দেশে, ক্যাশ অন ডেলিভারি।">
+<title>PixelPata — পিক্সেলপাতা | স্টেশনারি ও ডিজিটাল প্রোডাক্ট · টিলাগড়, সিলেট</title>
+<meta name="description" content="PixelPata, টিলাগড় সিলেট — খাতা, কলম ও স্টেশনারি অনলাইন ডেলিভারিতে, আর ফেসবুক শপ, ইনভয়েস, হিসাব ও CV-র ডিজিটাল টেমপ্লেট।">
 <meta property="og:title" content="PixelPata — পিক্সেলপাতা">
-<meta property="og:description" content="খাতা, কলম ও সব স্টেশনারি — টিলাগড়, সিলেট থেকে অনলাইন ডেলিভারি।">
+<meta property="og:description" content="PixelPata, টিলাগড় সিলেট — খাতা, কলম ও স্টেশনারি অনলাইন ডেলিভারিতে, আর ফেসবুক শপ, ইনভয়েস, হিসাব ও CV-র ডিজিটাল টেমপ্লেট।">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b7a55'/%3E%3Cpath d='M18 46V18h14a10 10 0 0 1 0 20h-8v8z' fill='white'/%3E%3Ccircle cx='45' cy='45' r='5' fill='%23ffb020'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,119 +244,89 @@ body.locked{overflow:hidden}
 .qty button{border:0;background:none;font-size:18px;width:24px;height:24px;line-height:1}
 .field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:15.5px;background:#fff}
 .total-row.small{font-size:15px;color:var(--muted);font-weight:600}
+
+.thumb{height:196px;padding:0}
+.thumb::after{display:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .cat{position:absolute;top:14px;left:14px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.choice{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.choice img{width:100%;height:230px;object-fit:cover;display:block}
+.choice-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.choice-body h2{font-size:26px;line-height:1.3}
+.choice-body p{color:var(--muted)}
+.choice-body .btn{margin-top:auto;justify-content:center}
+.switch-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:680px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .choice-grid{grid-template-columns:1fr}
+  .thumb{height:118px}
+  .thumb .cat{top:8px;left:8px;font-size:11px;padding:2px 9px}
+  .card-body{padding:13px;gap:7px}
+  .card-body h3{font-size:16px;line-height:1.4}
+  .card-body p{font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{display:none}
+  .price{font-size:19px}
+  .old{font-size:13.5px}
+  .off{font-size:11.5px;padding:1px 7px}
+  .card-actions{flex-direction:column;gap:8px}
+  .btn-add,.btn-detail{width:100%;padding:10px 8px;font-size:14px}
+  .filters{gap:8px}
+  .chip{padding:7px 13px;font-size:13.5px}
+}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"PixelPata","alternateName":"পিক্সেলপাতা","description":"খাতা, কলম ও স্টেশনারি আইটেমের দোকান, অনলাইন ডেলিভারিসহ","address":{"@type":"PostalAddress","addressLocality":"Tilagor, Sylhet","addressCountry":"BD"},"areaServed":"BD","currenciesAccepted":"BDT"}
-</script>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="logo en" href="#top"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
+    <a class="logo en" href="index.html"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
     <button class="burger" id="burger" aria-label="মেনু">☰</button>
     <nav id="mainNav">
-      <a href="#shop">শপ</a>
-      <a href="#bundle">কম্বো অফার</a>
-      <a href="#how">কীভাবে কিনবেন</a>
-      <a href="#faq">জিজ্ঞাসা</a>
+      <a href="index.html">হোম</a>
+      <a href="stationery.html">স্টেশনারি প্রোডাক্ট</a>
+      <a href="digital.html">ডিজিটাল প্রোডাক্ট</a>
       <a href="#contact">ব্যবসার তথ্য</a>
     </nav>
-    <button class="cart-btn" id="openCart">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="badge"><i></i> স্টেশনারি শপ · টিলাগড়, সিলেট</span>
-        <h1>খাতা, কলম আর<br><span class="hl">সব স্টেশনারি</span><br>ঘরে বসেই পান</h1>
-        <p class="lead">টিলাগড়, সিলেট থেকে খাতা, কলম, পেন্সিল, জ্যামিতি বক্স, রঙ পেন্সিলসহ স্কুল ও অফিসের সব স্টেশনারি আইটেম। অনলাইনে অর্ডার করুন, হোম ডেলিভারিতে পৌঁছে যাবে আপনার ঠিকানায়।</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#shop">প্রোডাক্ট দেখুন →</a>
-          <a class="btn btn-ghost" href="#bundle">স্কুল কম্বো ৳৯৯৯</a>
+    <div class="wrap">
+      <span class="badge"><i></i> স্টেশনারি ও ডিজিটাল প্রোডাক্ট · টিলাগড়, সিলেট</span>
+      <h1 style="margin-top:18px">খাতা-কলম থেকে<br><span class="hl">ডিজিটাল টেমপ্লেট</span> — সব এক দোকানে</h1>
+      <p class="lead" style="margin-top:16px">PixelPata টিলাগড়, সিলেটের স্টেশনারি দোকান। খাতা, কলমসহ স্কুল ও অফিসের স্টেশনারি অনলাইন ডেলিভারিতে, আর ছোট ব্যবসার জন্য রেডি ডিজিটাল টেমপ্লেট ডাউনলোডে। কোন ধরনের প্রোডাক্ট খুঁজছেন?</p>
+
+      <div class="choice-grid">
+        <div class="choice">
+          <img src="assets/combo.jpg" alt="স্টেশনারি প্রোডাক্ট">
+          <div class="choice-body">
+            <h2>✏️ স্টেশনারি প্রোডাক্ট</h2>
+            <p>খাতা, কলম, পেন্সিল, জ্যামিতি বক্স, রঙ পেন্সিলসহ স্কুল ও অফিসের সব স্টেশনারি। সিলেট শহরে হোম ডেলিভারি, সারা দেশে কুরিয়ার, ক্যাশ অন ডেলিভারি।</p>
+            <a class="btn btn-primary" href="stationery.html">স্টেশনারি প্রোডাক্ট দেখুন →</a>
+          </div>
         </div>
-        <div class="hero-points">
-          <span>অনলাইন ডেলিভারি</span>
-          <span>ক্যাশ অন ডেলিভারি</span>
-          <span>টিলাগড়, সিলেট</span>
+        <div class="choice">
+          <img src="assets/bundle.jpg" alt="ডিজিটাল প্রোডাক্ট">
+          <div class="choice-body">
+            <h2>💻 ডিজিটাল প্রোডাক্ট</h2>
+            <p>ফেসবুক শপ পোস্ট টেমপ্লেট, ইনভয়েস ও বিজনেস ডকুমেন্ট, দোকানের হিসাবের শিট, বাচ্চাদের ওয়ার্কশিট আর CV টেমপ্লেট। পেমেন্টের পর ডাউনলোড লিংক।</p>
+            <a class="btn btn-primary" href="digital.html">ডিজিটাল প্রোডাক্ট দেখুন →</a>
+          </div>
         </div>
-      </div>
-      <div class="collage" aria-hidden="true">
-        <div class="mini m1"><span class="tag">খাতা</span><div><b>A4 খাতা<br>২০০ পৃষ্ঠা · ৳১২০</b><div class="lines"><i></i><i></i><i></i></div></div></div>
-        <div class="mini m2"><span class="tag">কলম</span><div><b>বলপেন প্যাক<br>১০টি · ৳১০০</b><div class="lines"><i></i><i></i><i></i></div></div></div>
-        <div class="mini m3"><span class="tag">রঙ পেন্সিল</span><div><b>২৪ রঙের সেট<br>৳৩২০</b><div class="lines"><i></i><i></i><i></i></div></div></div>
-        <div class="mini m4"><span class="tag">জ্যামিতি বক্স</span><div><b>স্কুল সেট<br>৳২২০</b><div class="lines"><i></i><i></i><i></i></div></div></div>
       </div>
     </div>
   </div>
 
   <div class="trust">
     <div class="wrap trust-grid">
-      <div class="trust-card"><span class="ic">📍</span><div><b>টিলাগড়, সিলেট</b><p>আমাদের দোকান টিলাগড়, সিলেটে। সিলেট শহরে হোম ডেলিভারি দেওয়া হয়।</p></div></div>
-      <div class="trust-card"><span class="ic">🚚</span><div><b>অনলাইন ডেলিভারি</b><p>সিলেট শহরে হোম ডেলিভারি, সারা দেশে কুরিয়ারে পাঠানো হয়।</p></div></div>
-      <div class="trust-card"><span class="ic">💵</span><div><b>ক্যাশ অন ডেলিভারি</b><p>পণ্য হাতে পেয়ে টাকা পরিশোধ করুন। মোবাইল ব্যাংকিংয়েও পেমেন্ট করা যায়।</p></div></div>
-      <div class="trust-card"><span class="ic">✏️</span><div><b>স্কুল ও অফিস</b><p>খাতা, কলম থেকে শুরু করে স্কুল ও অফিসের সব স্টেশনারি এক জায়গায়।</p></div></div>
+      <div class="trust-card"><span class="ic">📍</span><div><b>টিলাগড়, সিলেট</b><p>আমাদের দোকান টিলাগড়, সিলেটে।</p></div></div>
+      <div class="trust-card"><span class="ic">🚚</span><div><b>অনলাইন ডেলিভারি</b><p>স্টেশনারিতে সিলেট শহরে হোম ডেলিভারি, সারা দেশে কুরিয়ার।</p></div></div>
+      <div class="trust-card"><span class="ic">💵</span><div><b>ক্যাশ অন ডেলিভারি</b><p>স্টেশনারি পণ্য হাতে পেয়ে টাকা পরিশোধ করুন।</p></div></div>
+      <div class="trust-card"><span class="ic">⚡</span><div><b>ডিজিটাল ডেলিভারি</b><p>ডিজিটাল প্রোডাক্টে পেমেন্টের পর ডাউনলোড লিংক।</p></div></div>
     </div>
   </div>
-
-  <section id="shop">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">Shop · শপ</div>
-        <h2>আমাদের স্টেশনারি আইটেম</h2>
-        <p>খাতা, কলম, পেন্সিল, রঙ, জ্যামিতি বক্সসহ প্রতিদিনের দরকারি সব স্টেশনারি। কার্টে যোগ করে অনলাইনে অর্ডার করুন।</p>
-      </div>
-      <div class="filters" id="filters"></div>
-      <div class="grid" id="productGrid"></div>
-
-      <div class="bundle" id="bundle">
-        <div>
-          <div class="kicker" style="color:var(--amber)">School Combo · স্কুল কম্বো</div>
-          <h3>স্কুল স্টেশনারি কম্বো — সব একসাথে</h3>
-          <p>খাতা প্যাক (৬টি), বলপেন প্যাক, পেন্সিল বক্স সেট, জ্যামিতি বক্স ও রঙ পেন্সিল — আলাদা কিনলে ৳১,৪৪০, কম্বোতে মাত্র ৳৯৯৯।</p>
-        </div>
-        <div class="bundle-box">
-          <div><span class="old">৳১,৪৪০</span> <span class="price">৳৯৯৯</span></div>
-          <button class="btn btn-primary" data-add="combo" style="margin-top:14px">কম্বো কার্টে যোগ করুন</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">How to buy</div>
-        <h2>কীভাবে কিনবেন</h2>
-        <p>অনলাইনে অর্ডার করুন, আমরা ডেলিভারি পৌঁছে দেব আপনার ঠিকানায়।</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="num">১</div><h3>প্রোডাক্ট বেছে অর্ডার করুন</h3><p>কার্টে খাতা, কলম বা পছন্দের স্টেশনারি যোগ করে নাম, মোবাইল নম্বর ও ডেলিভারির ঠিকানা দিন।</p></div>
-        <div class="step"><div class="num">২</div><h3>অর্ডার নিশ্চিত করুন</h3><p>অর্ডার তথ্য তৈরি হলে তা সংরক্ষণ করুন। অর্ডার নিশ্চিত করে ডেলিভারির সময় জানিয়ে দেওয়া হবে।</p></div>
-        <div class="step"><div class="num">৩</div><h3>ডেলিভারি পান</h3><p>সিলেট শহরে হোম ডেলিভারি, সারা দেশে কুরিয়ার। পণ্য হাতে পেয়ে ক্যাশ অন ডেলিভারিতে টাকা দিন।</p></div>
-      </div>
-      <div class="pay-note"><b>ডেলিভারি চার্জ:</b> সিলেট শহরে ৳৬০ (৳১,৫০০ বা তার বেশি অর্ডারে ফ্রি), সিলেটের বাইরে কুরিয়ার ৳১২০। <b>পেমেন্ট:</b> ক্যাশ অন ডেলিভারি অথবা মোবাইল ব্যাংকিং।</div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">FAQ</div>
-        <h2>সাধারণ জিজ্ঞাসা</h2>
-      </div>
-      <div class="faq">
-        <details><summary>দোকানটি কোথায়?</summary><p>PixelPata-র দোকান টিলাগড়, সিলেটে। অনলাইনে অর্ডার করলে সিলেট শহরে হোম ডেলিভারি এবং সারা দেশে কুরিয়ারে পণ্য পাঠানো হয়।</p></details>
-        <details><summary>কী কী পাওয়া যায়?</summary><p>খাতা, নোটবুক, ডায়েরি, কলম, জেল কলম, পেন্সিল, পেন্সিল বক্স, জ্যামিতি বক্স, রঙ পেন্সিল, হাইলাইটার, ফাইল, স্ট্যাপলারসহ স্কুল ও অফিসের সব ধরনের স্টেশনারি আইটেম।</p></details>
-        <details><summary>ডেলিভারি পেতে কতদিন লাগবে?</summary><p>সিলেট শহরে সাধারণত ১–২ দিন, সিলেটের বাইরে কুরিয়ারে ২–৪ দিন সময় লাগতে পারে। অর্ডার নিশ্চিতের সময় আনুমানিক সময় জানিয়ে দেওয়া হয়।</p></details>
-        <details><summary>ডেলিভারি চার্জ কত?</summary><p>সিলেট শহরে ৳৬০, তবে ৳১,৫০০ বা তার বেশি অর্ডারে সিলেট শহরে ডেলিভারি ফ্রি। সিলেটের বাইরে কুরিয়ার চার্জ ৳১২০।</p></details>
-        <details><summary>পেমেন্ট কীভাবে করব?</summary><p>ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। মোবাইল ব্যাংকিংয়েও অগ্রিম পেমেন্ট করা যায়, অর্ডারের সময় নির্দেশনা দেওয়া হবে।</p></details>
-        <details><summary>ভুল বা নষ্ট পণ্য পেলে কী হবে?</summary><p>ডেলিভারির সময় পণ্য যাচাই করে নিন। ভুল বা নষ্ট পণ্য পেলে অর্ডার নম্বরসহ জানালে বদলে দেওয়া হবে। বিস্তারিত নিচের Refund Policy-তে আছে।</p></details>
-      </div>
-    </div>
-  </section>
 
   <section id="contact">
     <div class="wrap">
@@ -367,60 +337,20 @@ body.locked{overflow:hidden}
       <div class="about-grid">
         <div class="panel">
           <h3>টিলাগড়ের স্টেশনারি দোকান, এখন অনলাইনেও</h3>
-          <p>PixelPata (পিক্সেলপাতা) টিলাগড়, সিলেটের একটি স্টেশনারি দোকান। শিক্ষার্থী, অভিভাবক ও অফিসের জন্য খাতা, কলম ও প্রতিদিনের স্টেশনারি আইটেম আমরা অনলাইন ডেলিভারির মাধ্যমে পৌঁছে দিই।</p>
+          <p>PixelPata (পিক্সেলপাতা) টিলাগড়, সিলেটের একটি স্টেশনারি দোকান। শিক্ষার্থী, অভিভাবক ও অফিসের জন্য খাতা, কলম ও প্রতিদিনের স্টেশনারি অনলাইন ডেলিভারিতে পৌঁছে দিই, পাশাপাশি ছোট ব্যবসার জন্য বাংলায় ডিজিটাল টেমপ্লেট তৈরি করি।</p>
           <ul>
             <li>খাতা, কলমসহ স্কুল ও অফিসের সব স্টেশনারি</li>
-            <li>সিলেট শহরে হোম ডেলিভারি, সারা দেশে কুরিয়ার</li>
-            <li>ক্যাশ অন ডেলিভারি সুবিধা</li>
+            <li>ফেসবুক শপ, ইনভয়েস, হিসাব ও CV-র ডিজিটাল টেমপ্লেট</li>
+            <li>ক্যাশ অন ডেলিভারি ও ডিজিটাল ডাউনলোড সুবিধা</li>
           </ul>
         </div>
         <div class="panel">
           <h3>ব্যবসার তথ্য</h3>
           <div class="contact-line"><b>ব্যবসার নাম</b><span>PixelPata (পিক্সেলপাতা)</span></div>
-          <div class="contact-line"><b>ব্যবসার ধরন</b><span>Stationery Retail — Online Delivery</span></div>
+          <div class="contact-line"><b>ব্যবসার ধরন</b><span>Stationery Retail &amp; Digital Products</span></div>
           <div class="contact-line"><b>অবস্থান</b><span>টিলাগড়, সিলেট</span></div>
           <div class="contact-line"><b>সেবার এলাকা</b><span>সিলেট শহর ও সারা বাংলাদেশ (কুরিয়ার)</span></div>
-          <div class="contact-line"><b>ডেলিভারি</b><span>হোম ডেলিভারি / কুরিয়ার</span></div>
-          <div class="contact-line"><b>অর্ডার</b><span>ওয়েবসাইটের কার্ট ও অর্ডার ফর্মের মাধ্যমে</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="policies">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">Policies</div>
-        <h2>শর্তাবলি ও নীতিমালা</h2>
-      </div>
-      <div class="policy-grid">
-        <div class="policy" id="terms">
-          <h3>Terms &amp; Conditions</h3>
-          <ul>
-            <li>সব পণ্য স্টকে থাকা সাপেক্ষে সরবরাহ করা হয়; স্টক শেষ হলে অর্ডারের সময় জানিয়ে দেওয়া হবে।</li>
-            <li>ডেলিভারি চার্জ এলাকা অনুযায়ী প্রযোজ্য; সিলেট শহরে ৳১,৫০০+ অর্ডারে ফ্রি।</li>
-            <li>পণ্যের দাম পরিবর্তন হতে পারে; অর্ডারের সময়ের দামই প্রযোজ্য।</li>
-            <li>ভুল ঠিকানা বা মোবাইল নম্বর দিলে ডেলিভারিতে দেরি হতে পারে।</li>
-          </ul>
-        </div>
-        <div class="policy" id="refund">
-          <h3>Refund Policy</h3>
-          <ul>
-            <li>ভুল বা নষ্ট পণ্য পেলে ডেলিভারির সময় জানালে বদলে দেওয়া হবে।</li>
-            <li>আমাদের পক্ষ থেকে পণ্য সরবরাহ করা না গেলে অগ্রিম পেমেন্ট পুরো ফেরত দেওয়া হবে।</li>
-            <li>ব্যবহার করা পণ্য ফেরত নেওয়া হয় না।</li>
-            <li>রিফান্ড বা বদলের জন্য অর্ডার নম্বরসহ যোগাযোগ করুন।</li>
-          </ul>
-        </div>
-        <div class="policy" id="privacy">
-          <h3>Privacy Policy</h3>
-          <ul>
-            <li>অর্ডারের জন্য নাম, মোবাইল নম্বর ও ডেলিভারির ঠিকানা নেওয়া হয়।</li>
-            <li>এই তথ্য শুধু ডেলিভারি ও অর্ডার সংক্রান্ত যোগাযোগে ব্যবহার হয়।</li>
-            <li>আপনার তথ্য তৃতীয় পক্ষের কাছে বিক্রি করা হয় না।</li>
-            <li>আমরা কার্ডের তথ্য সংরক্ষণ করি না।</li>
-            <li>তথ্য মুছে ফেলতে চাইলে অর্ডার নম্বরসহ জানান।</li>
-          </ul>
+          <div class="contact-line"><b>ডেলিভারি</b><span>হোম ডেলিভারি / কুরিয়ার / ডিজিটাল ডাউনলোড</span></div>
         </div>
       </div>
     </div>
@@ -431,24 +361,22 @@ body.locked{overflow:hidden}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="logo en" href="#top"><span class="logo-mark">P</span><span>PixelPata<small style="color:#9db8ab">পিক্সেলপাতা</small></span></a>
-        <p>টিলাগড়, সিলেটের স্টেশনারি দোকান। খাতা, কলমসহ স্কুল ও অফিসের সব স্টেশনারি, অনলাইন ডেলিভারিতে সারা দেশে।</p>
+        <a class="logo en" href="index.html"><span class="logo-mark">P</span><span>PixelPata<small style="color:#9db8ab">পিক্সেলপাতা</small></span></a>
+        <p>টিলাগড়, সিলেটের স্টেশনারি দোকান ও ডিজিটাল টেমপ্লেট স্টোর।</p>
       </div>
       <div>
         <h4>প্রোডাক্ট</h4>
         <ul>
-          <li><a href="#shop">সব প্রোডাক্ট</a></li>
-          <li><a href="#bundle">স্কুল কম্বো</a></li>
-          <li><a href="#how">কীভাবে কিনবেন</a></li>
-          <li><a href="#faq">সাধারণ জিজ্ঞাসা</a></li>
+          <li><a href="stationery.html">স্টেশনারি প্রোডাক্ট</a></li>
+          <li><a href="digital.html">ডিজিটাল প্রোডাক্ট</a></li>
         </ul>
       </div>
       <div>
         <h4>তথ্য</h4>
         <ul>
-          <li><a href="#terms">Terms &amp; Conditions</a></li>
-          <li><a href="#refund">Refund Policy</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="stationery.html#terms">Terms &amp; Conditions</a></li>
+          <li><a href="stationery.html#refund">Refund Policy</a></li>
+          <li><a href="stationery.html#privacy">Privacy Policy</a></li>
           <li><a href="#contact">ব্যবসার তথ্য</a></li>
         </ul>
       </div>
@@ -458,271 +386,9 @@ body.locked{overflow:hidden}
     </div>
   </div>
 </footer>
-
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="কার্ট">
-  <div class="drawer-head"><h3>আপনার কার্ট</h3><button class="x" id="closeCart" aria-label="বন্ধ করুন">✕</button></div>
-  <div class="drawer-body">
-    <div id="cartItems"></div>
-    <form id="orderForm" style="margin-top:22px">
-      <div class="field"><label for="custName">আপনার নাম *</label><input id="custName" required placeholder="যেমন: রহিম উদ্দিন"></div>
-      <div class="field"><label for="custMobile">মোবাইল নম্বর *</label><input id="custMobile" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
-      <div class="field"><label for="custAddress">ডেলিভারির ঠিকানা *</label><textarea id="custAddress" required rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></div>
-      <div class="field"><label for="custArea">ডেলিভারির এলাকা *</label>
-        <select id="custArea">
-          <option value="sylhet">সিলেট শহর (ডেলিভারি ৳৬০, ৳১,৫০০+ অর্ডারে ফ্রি)</option>
-          <option value="outside">সিলেটের বাইরে (কুরিয়ার ৳১২০)</option>
-        </select>
-      </div>
-    </form>
-  </div>
-  <div class="drawer-foot">
-    <div class="total-row small"><span>পণ্যের মোট</span><span id="cartSubtotal">৳০</span></div>
-    <div class="total-row small"><span>ডেলিভারি চার্জ</span><span id="cartDelivery">৳০</span></div>
-    <div class="total-row"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
-    <button class="checkout" id="checkoutBtn">অর্ডার তথ্য তৈরি করুন</button>
-    <p class="small-note">অর্ডার তথ্য তৈরি হলে তা কপি করে সংরক্ষণ করুন। ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।</p>
-  </div>
-</aside>
-
-<div class="modal" id="modal">
-  <div class="modal-card">
-    <button class="x" id="closeModal" aria-label="বন্ধ করুন">✕</button>
-    <div id="modalBody"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
 <script>
-const PRODUCTS = [
-  {id:"khata-a4", cat:"খাতা ও নোটবুক", name:"A4 খাতা (২০০ পৃষ্ঠা)", bn:"A4 খাতা", price:120, old:150, theme:"t-green", icon:"📓",
-   mock:"A4 খাতা · ২০০ পৃষ্ঠা", mockSub:"সাদা কাগজ · মজবুত বাঁধাই",
-   desc:"স্কুল, কলেজ ও অফিসের জন্য ২০০ পৃষ্ঠার A4 সাইজের খাতা। মসৃণ সাদা কাগজ, কলমে লিখতে আরামদায়ক।",
-   meta:["A4 সাইজ","২০০ পৃষ্ঠা","সাদা কাগজ"],
-   inside:["A4 সাইজ (২১০ × ২৯৭ মিমি)","২০০ পৃষ্ঠা","মজবুত কভার ও বাঁধাই"]},
-  {id:"khata-pack", cat:"খাতা ও নোটবুক", name:"খাতা প্যাক (৬টি, A4 ২০০ পৃষ্ঠা)", bn:"খাতা প্যাক ৬টি", price:650, old:900, theme:"t-green", icon:"📚",
-   mock:"খাতা প্যাক · ৬টি", mockSub:"A4 · প্রতিটি ২০০ পৃষ্ঠা",
-   desc:"একসাথে ৬টি A4 খাতার সাশ্রয়ী প্যাক। সারা বছরের পড়াশোনার জন্য একবারেই কিনে রাখুন।",
-   meta:["৬টি খাতা","A4 সাইজ","সাশ্রয়ী প্যাক"],
-   inside:["৬টি A4 খাতা","প্রতিটি ২০০ পৃষ্ঠা","সাদা কাগজ, মজবুত বাঁধাই"]},
-  {id:"notebook", cat:"খাতা ও নোটবুক", name:"ডায়েরি নোটবুক", bn:"ডায়েরি নোটবুক", price:250, old:320, theme:"t-violet", icon:"📔",
-   mock:"ডায়েরি নোটবুক", mockSub:"হার্ড কভার · রুলড পেজ",
-   desc:"প্রতিদিনের নোট, পরিকল্পনা ও ডায়েরি লেখার জন্য হার্ড কভারের সুন্দর নোটবুক।",
-   meta:["হার্ড কভার","রুলড পেজ","বহনযোগ্য"],
-   inside:["হার্ড কভার নোটবুক","রুলড (লাইন টানা) পেজ","বুকমার্ক রিবন"]},
-  {id:"kolom-pack", cat:"কলম ও পেন্সিল", name:"বলপেন প্যাক (১০টি)", bn:"বলপেন প্যাক", price:100, old:130, theme:"t-blue", icon:"🖊️",
-   mock:"বলপেন · ১০টি প্যাক", mockSub:"কালো ও নীল কালি",
-   desc:"প্রতিদিনের লেখার জন্য মসৃণ বলপেনের ১০টির প্যাক। স্কুল, অফিস ও পরীক্ষার জন্য উপযোগী।",
-   meta:["১০টি কলম","মসৃণ লেখা","কালো/নীল"],
-   inside:["১০টি বলপেন","কালো ও নীল কালি মিশ্রিত","দীর্ঘস্থায়ী কালি"]},
-  {id:"gel-pen", cat:"কলম ও পেন্সিল", name:"জেল কলম সেট (৬টি)", bn:"জেল কলম সেট", price:180, old:240, theme:"t-blue", icon:"✒️",
-   mock:"জেল কলম · ৬টি সেট", mockSub:"মসৃণ জেল কালি",
-   desc:"ঝরঝরে লেখার জন্য ৬টি জেল কলমের সেট। নোট ও পরীক্ষার খাতায় পরিষ্কার লেখা পাবেন।",
-   meta:["৬টি কলম","জেল কালি","পরিষ্কার লেখা"],
-   inside:["৬টি জেল কলম","ফাইন টিপ","মসৃণ কালি প্রবাহ"]},
-  {id:"highlighter", cat:"কলম ও পেন্সিল", name:"হাইলাইটার সেট (৬ রঙ)", bn:"হাইলাইটার সেট", price:200, old:260, theme:"t-amber", icon:"🖍️",
-   mock:"হাইলাইটার · ৬ রঙ", mockSub:"পড়া মার্ক করার জন্য",
-   desc:"বইয়ের গুরুত্বপূর্ণ লাইন মার্ক করার জন্য ৬ রঙের হাইলাইটার সেট।",
-   meta:["৬টি রঙ","উজ্জ্বল কালি","ছাত্রদের জন্য"],
-   inside:["৬ রঙের হাইলাইটার","চিজেল টিপ","দ্রুত শুকায়"]},
-  {id:"pencil-box", cat:"স্কুল", name:"পেন্সিল বক্স সেট", bn:"পেন্সিল বক্স সেট", price:150, old:200, theme:"t-coral", icon:"✏️",
-   mock:"পেন্সিল বক্স সেট", mockSub:"পেন্সিল · রাবার · শার্পনার · স্কেল",
-   desc:"পেন্সিল, রাবার, শার্পনার ও স্কেলসহ সম্পূর্ণ পেন্সিল বক্স সেট। ছোটদের স্কুলের জন্য তৈরি।",
-   meta:["সম্পূর্ণ সেট","স্কুলের জন্য","মজবুত বক্স"],
-   inside:["পেন্সিল বক্স","পেন্সিল ও রাবার","শার্পনার ও স্কেল"]},
-  {id:"geometry", cat:"স্কুল", name:"জ্যামিতি বক্স", bn:"জ্যামিতি বক্স", price:220, old:280, theme:"t-coral", icon:"📐",
-   mock:"জ্যামিতি বক্স", mockSub:"কম্পাস · স্কেল · চাঁদা",
-   desc:"গণিত ক্লাসের জন্য কম্পাস, স্কেল, চাঁদা ও সেট স্কয়ারসহ সম্পূর্ণ জ্যামিতি বক্স।",
-   meta:["সম্পূর্ণ সেট","গণিতের জন্য","টিনের বক্স"],
-   inside:["কম্পাস ও ডিভাইডার","স্কেল ও চাঁদা","সেট স্কয়ার"]},
-  {id:"color-pencil", cat:"আর্ট", name:"রঙ পেন্সিল (২৪ রঙ)", bn:"রঙ পেন্সিল ২৪ রঙ", price:320, old:420, theme:"t-amber", icon:"🎨",
-   mock:"রঙ পেন্সিল · ২৪ রঙ", mockSub:"উজ্জ্বল ও মসৃণ রঙ",
-   desc:"আঁকা ও রঙ করার জন্য ২৪ রঙের রঙ পেন্সিল সেট। শিশু ও শিল্পীদের জন্য।",
-   meta:["২৪টি রঙ","উজ্জ্বল রঙ","আর্টের জন্য"],
-   inside:["২৪ রঙের পেন্সিল","মসৃণ লিড","সুন্দর প্যাকেজিং"]},
-  {id:"office-set", cat:"অফিস", name:"অফিস স্টেশনারি সেট", bn:"অফিস স্টেশনারি সেট", price:450, old:580, theme:"t-dark", icon:"🗂️",
-   mock:"অফিস সেট", mockSub:"স্ট্যাপলার · টেপ · ফাইল · আঠা",
-   desc:"অফিসের প্রতিদিনের কাজের জন্য স্ট্যাপলার, টেপ, আঠা, ফাইল ও পিনসহ সম্পূর্ণ সেট।",
-   meta:["সম্পূর্ণ সেট","অফিসের জন্য","এক প্যাকে সব"],
-   inside:["স্ট্যাপলার ও পিন","টেপ ও আঠা","ফাইল ফোল্ডার"]},
-  {id:"combo", cat:"কম্বো", name:"স্কুল স্টেশনারি কম্বো", bn:"স্কুল কম্বো", price:999, old:1440, theme:"t-dark", icon:"🎒",
-   mock:"স্কুল কম্বো · ৳৯৯৯", mockSub:"আলাদা কিনলে ৳১,৪৪০",
-   desc:"খাতা প্যাক, বলপেন প্যাক, পেন্সিল বক্স সেট, জ্যামিতি বক্স ও রঙ পেন্সিল একসাথে কম্বো অফারে।",
-   meta:["৫টি আইটেম","সবচেয়ে সাশ্রয়ী","স্কুলের জন্য"],
-   inside:["খাতা প্যাক (৬টি)","বলপেন প্যাক (১০টি)","পেন্সিল বক্স সেট","জ্যামিতি বক্স","রঙ পেন্সিল (২৪ রঙ)"]}
-];
-const bnNum = n => "৳" + n.toLocaleString("en-IN").replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-const bnQty = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-let cart = {};
-try { cart = JSON.parse(localStorage.getItem("pixelpata_cart_v2") || "{}"); } catch(e){ cart = {}; }
-Object.keys(cart).forEach(id => { if(!PRODUCTS.find(p => p.id === id)) delete cart[id]; });
-let activeCat = "সব";
-
-const grid = document.getElementById("productGrid");
-const filtersEl = document.getElementById("filters");
-const cats = ["সব", ...new Set(PRODUCTS.map(p => p.cat))];
-filtersEl.innerHTML = cats.map(c => `<button class="chip${c===activeCat?' active':''}" data-cat="${c}">${c}</button>`).join("");
-filtersEl.addEventListener("click", e => {
-  const b = e.target.closest("[data-cat]"); if(!b) return;
-  activeCat = b.dataset.cat;
-  filtersEl.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x.dataset.cat === activeCat));
-  renderProducts();
-});
-
-function renderProducts(){
-  const list = PRODUCTS.filter(p => activeCat === "সব" || p.cat === activeCat);
-  grid.innerHTML = list.map(p => `
-    <article class="card">
-      <div class="thumb ${p.theme}">
-        <span class="cat">${p.cat}</span>
-        <div class="mock"><b>${p.mock}</b><small>${p.mockSub}</small></div>
-      </div>
-      <div class="card-body">
-        <h3>${p.name}</h3>
-        <p>${p.desc}</p>
-        <div class="meta">${p.meta.map(m => `<span>${m}</span>`).join("")}</div>
-        <div class="price-row"><span class="price">${bnNum(p.price)}</span><span class="old">${bnNum(p.old)}</span><span class="off">${Math.round((1-p.price/p.old)*100)}% ছাড়</span></div>
-        <div class="card-actions">
-          <button class="btn-add${cart[p.id]?' added':''}" data-add="${p.id}">${cart[p.id]?'✓ কার্টে আছে ('+bnQty(cart[p.id])+')':'কার্টে যোগ করুন'}</button>
-          <button class="btn-detail" data-detail="${p.id}">বিস্তারিত</button>
-        </div>
-      </div>
-    </article>`).join("");
-}
-
-function saveCart(){ localStorage.setItem("pixelpata_cart_v2", JSON.stringify(cart)); }
-function toast(msg){
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
-}
-function addToCart(id){
-  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
-  cart[id] = (cart[id] || 0) + 1;
-  saveCart(); renderCart(); renderProducts();
-  toast(`✓ ${p.bn} কার্টে যোগ হয়েছে`);
-}
-document.addEventListener("click", e => {
-  const add = e.target.closest("[data-add]");
-  if(add){ addToCart(add.dataset.add); return; }
-  const det = e.target.closest("[data-detail]");
-  if(det){ showDetail(det.dataset.detail); return; }
-  const inc = e.target.closest("[data-inc]");
-  if(inc){ cart[inc.dataset.inc]++; saveCart(); renderCart(); renderProducts(); return; }
-  const dec = e.target.closest("[data-dec]");
-  if(dec){
-    const id = dec.dataset.dec;
-    cart[id]--; if(cart[id] <= 0) delete cart[id];
-    saveCart(); renderCart(); renderProducts(); return;
-  }
-  const rem = e.target.closest("[data-remove]");
-  if(rem){ delete cart[rem.dataset.remove]; saveCart(); renderCart(); renderProducts(); }
-});
-
-function cartTotals(){
-  const subtotal = Object.entries(cart).reduce((s,[id,q]) => s + PRODUCTS.find(p => p.id === id).price * q, 0);
-  const area = document.getElementById("custArea").value;
-  let delivery = 0;
-  if(subtotal > 0) delivery = area === "sylhet" ? (subtotal >= 1500 ? 0 : 60) : 120;
-  return {subtotal, delivery, total: subtotal + delivery, area};
-}
-function renderCart(){
-  const count = Object.values(cart).reduce((s,q) => s+q, 0);
-  document.getElementById("cartCount").textContent = count;
-  const box = document.getElementById("cartItems");
-  if(!count){
-    box.innerHTML = `<div class="empty"><div class="big">🛒</div><p>কার্ট খালি।<br>শপ থেকে খাতা, কলম বা স্টেশনারি যোগ করুন।</p></div>`;
-  } else {
-    box.innerHTML = Object.entries(cart).map(([id,q]) => {
-      const p = PRODUCTS.find(x => x.id === id);
-      return `<div class="cart-item">
-        <div class="dot ${p.theme}">${p.icon}</div>
-        <div style="flex:1"><b>${p.name}</b><small>${bnNum(p.price)} × ${bnQty(q)}</small><br>
-        <span class="qty"><button data-dec="${p.id}" aria-label="কমান">−</button>${bnQty(q)}<button data-inc="${p.id}" aria-label="বাড়ান">+</button></span>
-        <button class="remove" data-remove="${p.id}">সরিয়ে ফেলুন</button></div>
-        <b>${bnNum(p.price*q)}</b></div>`;
-    }).join("");
-  }
-  const t = cartTotals();
-  document.getElementById("cartSubtotal").textContent = bnNum(t.subtotal);
-  document.getElementById("cartDelivery").textContent = t.subtotal && t.delivery === 0 ? "ফ্রি" : bnNum(t.delivery);
-  document.getElementById("cartTotal").textContent = bnNum(t.total);
-  document.getElementById("checkoutBtn").disabled = !count;
-}
-document.getElementById("custArea").addEventListener("change", renderCart);
-
-const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
-const modal = document.getElementById("modal");
-function syncScrollLock(){
-  const locked = drawer.classList.contains("show") || modal.classList.contains("show");
-  document.body.classList.toggle("locked", locked);
-  document.documentElement.style.overflow = locked ? "hidden" : "";
-}
-function openDrawer(){ drawer.classList.add("show"); overlay.classList.add("show"); syncScrollLock(); }
-function closeDrawer(){ drawer.classList.remove("show"); overlay.classList.remove("show"); syncScrollLock(); }
-function openModal(){ modal.classList.add("show"); syncScrollLock(); }
-function closeModal(){ modal.classList.remove("show"); syncScrollLock(); }
-document.getElementById("openCart").addEventListener("click", openDrawer);
-document.getElementById("closeCart").addEventListener("click", closeDrawer);
-overlay.addEventListener("click", closeDrawer);
-
-document.getElementById("checkoutBtn").addEventListener("click", () => {
-  const name = document.getElementById("custName").value.trim();
-  const mobile = document.getElementById("custMobile").value.trim();
-  const address = document.getElementById("custAddress").value.trim();
-  if(!name || !mobile || !address){ toast("নাম, মোবাইল নম্বর ও ঠিকানা দিন"); return; }
-  if(!/^01[3-9]\d{8}$/.test(mobile.replace(/[\s-]/g,""))){ toast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন"); return; }
-  const orderId = "PP-" + Date.now().toString().slice(-6);
-  const t = cartTotals();
-  const lines = [
-    "PixelPata অর্ডার",
-    `অর্ডার নম্বর: ${orderId}`,
-    `নাম: ${name}`,
-    `মোবাইল: ${mobile}`,
-    `ঠিকানা: ${address}`,
-    `এলাকা: ${t.area === "sylhet" ? "সিলেট শহর" : "সিলেটের বাইরে (কুরিয়ার)"}`,
-    "প্রোডাক্ট:",
-    ...Object.entries(cart).map(([id,q]) => { const p = PRODUCTS.find(x => x.id === id); return `- ${p.name} × ${q} — ৳${p.price*q}`; }),
-    `পণ্যের মোট: ৳${t.subtotal}`,
-    `ডেলিভারি চার্জ: ৳${t.delivery}`,
-    `সর্বমোট: ৳${t.total}`,
-    "পেমেন্ট: ক্যাশ অন ডেলিভারি / মোবাইল ব্যাংকিং"
-  ].join("\n");
-  document.getElementById("modalBody").innerHTML = `
-    <h3>আপনার অর্ডার তথ্য</h3>
-    <p>নিচের তথ্যটি কপি করে সংরক্ষণ করুন। অর্ডার নম্বরটি ডেলিভারির সময় লাগবে।</p>
-    <pre style="white-space:pre-wrap;background:#f7f5ef;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:inherit;font-size:15px">${lines.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre>
-    <button class="btn btn-primary" id="copyOrder" style="margin-top:16px;width:100%;justify-content:center">অর্ডার তথ্য কপি করুন</button>`;
-  openModal();
-  document.getElementById("copyOrder").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(lines); toast("✓ অর্ডার তথ্য কপি হয়েছে"); }
-    catch(e){ toast("কপি করা যায়নি, তথ্যটি নিজে সংরক্ষণ করুন"); }
-  });
-});
-
-function showDetail(id){
-  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
-  document.getElementById("modalBody").innerHTML = `
-    <span class="badge"><i></i> ${p.cat}</span>
-    <h3 style="margin-top:12px">${p.name}</h3>
-    <p>${p.desc}</p>
-    <b>ভেতরে যা যা আছে:</b>
-    <ul>${p.inside.map(i => `<li>${i}</li>`).join("")}</ul>
-    <p><b>ডেলিভারি:</b> সিলেট শহরে হোম ডেলিভারি (৳৬০, ৳১,৫০০+ অর্ডারে ফ্রি), সারা দেশে কুরিয়ার ৳১২০।<br>
-    <b>পেমেন্ট:</b> ক্যাশ অন ডেলিভারি অথবা মোবাইল ব্যাংকিং।</p>
-    <div class="price-row"><span class="price">${bnNum(p.price)}</span><span class="old">${bnNum(p.old)}</span></div>
-    <button class="btn btn-primary" data-add="${p.id}" style="margin-top:16px;width:100%;justify-content:center">কার্টে যোগ করুন</button>`;
-  openModal();
-}
-document.getElementById("closeModal").addEventListener("click", closeModal);
-modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeDrawer(); closeModal(); } });
-
 document.getElementById("burger").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
 document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => document.getElementById("mainNav").classList.remove("open")));
-
-renderProducts();
-renderCart();
 </script>
 </body>
 </html>
