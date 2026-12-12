@@ -290,6 +290,7 @@ body.locked{overflow:hidden}
       <a href="digital.html">ডিজিটাল প্রোডাক্ট</a>
       <a href="#contact">ব্যবসার তথ্য</a>
     </nav>
+    <a class="cart-btn" href="stationery.html" style="text-decoration:none">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></a>
   </div>
 </header>
 
@@ -391,6 +392,12 @@ body.locked{overflow:hidden}
 <script>
 document.getElementById("burger").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
 document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => document.getElementById("mainNav").classList.remove("open")));
+try {
+  const st = JSON.parse(localStorage.getItem("pixelpata_cart_v2") || "{}");
+  const dg = JSON.parse(localStorage.getItem("pixelpata_digital_cart") || "[]");
+  document.getElementById("cartCount").textContent =
+    Object.values(st).reduce((a,q) => a+q, 0) + (Array.isArray(dg) ? dg.length : 0);
+} catch(e) {}
 </script>
 </body>
 </html>
