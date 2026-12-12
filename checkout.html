@@ -206,8 +206,8 @@ body.locked{overflow:hidden}
 .modal-card .x{position:absolute;top:18px;right:18px}
 .modal-card p{color:var(--muted);margin:12px 0}
 .modal-card ul{margin:10px 0 10px 20px;color:var(--muted);display:grid;gap:6px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:700;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:700;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .float-wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#22c15e;color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
 
 @media(max-width:960px){
@@ -297,14 +297,14 @@ body.locked{overflow:hidden}
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo en" href="index.html"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
+    <a class="logo en" href="./"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
     <button class="burger" id="burger" aria-label="মেনু">☰</button>
     <nav id="mainNav">
-      <a href="index.html">হোম</a>
-      <a href="stationery.html">স্টেশনারি</a>
-      <a href="digital.html">ডিজিটাল প্রোডাক্ট</a>
+      <a href="./">হোম</a>
+      <a href="stationery">স্টেশনারি</a>
+      <a href="digital">ডিজিটাল প্রোডাক্ট</a>
     </nav>
-    <a class="cart-btn" id="cartLink" href="stationery.html" style="text-decoration:none">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></a>
+    <a class="cart-btn" id="cartLink" href="stationery" style="text-decoration:none">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></a>
   </div>
 </header>
 
@@ -314,8 +314,8 @@ body.locked{overflow:hidden}
     <div id="coEmpty" class="co-card" style="display:none;text-align:center">
       <div style="font-size:52px">🛒</div>
       <p style="margin:12px 0 20px">আপনার কার্ট খালি। আগে প্রোডাক্ট যোগ করুন।</p>
-      <a class="btn btn-primary" href="stationery.html">✏️ স্টেশনারি প্রোডাক্ট</a>
-      <a class="btn btn-ghost" href="digital.html">💻 ডিজিটাল প্রোডাক্ট</a>
+      <a class="btn btn-primary" href="stationery">✏️ স্টেশনারি প্রোডাক্ট</a>
+      <a class="btn btn-ghost" href="digital">💻 ডিজিটাল প্রোডাক্ট</a>
     </div>
     <div id="coMain">
       <div class="co-card">
@@ -517,7 +517,7 @@ document.querySelectorAll('input[name="location"]').forEach(r => r.addEventListe
 }));
 // page setup by type
 document.getElementById("coTitle").textContent = type === "digital" ? "চেকআউট — ডিজিটাল প্রোডাক্ট" : "চেকআউট — স্টেশনারি প্রোডাক্ট";
-document.getElementById("cartLink").href = type === "digital" ? "digital.html" : "stationery.html";
+document.getElementById("cartLink").href = type === "digital" ? "digital" : "stationery";
 if (type === "digital") {
   document.getElementById("locCard").style.display = "none";
   document.getElementById("addrField").style.display = "none";

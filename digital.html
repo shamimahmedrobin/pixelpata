@@ -212,8 +212,8 @@ body.locked{overflow:hidden}
 .modal-card .x{position:absolute;top:18px;right:18px}
 .modal-card p{color:var(--muted);margin:12px 0}
 .modal-card ul{margin:10px 0 10px 20px;color:var(--muted);display:grid;gap:6px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:700;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:700;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .float-wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#22c15e;color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
 
 @media(max-width:960px){
@@ -290,11 +290,11 @@ body.locked{overflow:hidden}
 
 <header>
   <div class="wrap nav">
-    <a class="logo en" href="index.html"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
+    <a class="logo en" href="./"><span class="logo-mark">P</span><span>PixelPata<small>পিক্সেলপাতা</small></span></a>
     <button class="burger" id="burger" aria-label="মেনু">☰</button>
     <nav id="mainNav">
-      <a href="index.html">হোম</a>
-      <a href="stationery.html">স্টেশনারি</a>
+      <a href="./">হোম</a>
+      <a href="stationery">স্টেশনারি</a>
       <a href="#shop">ডিজিটাল প্রোডাক্ট</a>
     </nav>
     <button class="cart-btn" id="openCart">🛒 কার্ট <span class="cart-count" id="cartCount">0</span></button>
@@ -309,8 +309,8 @@ body.locked{overflow:hidden}
       </div>
       <div class="page-top">
         <div class="switch-row" style="margin-top:0">
-          <a class="btn btn-ghost" href="stationery.html">✏️ স্টেশনারি প্রোডাক্ট</a>
-          <a class="btn btn-primary" href="digital.html">💻 ডিজিটাল প্রোডাক্ট</a>
+          <a class="btn btn-ghost" href="stationery">✏️ স্টেশনারি প্রোডাক্ট</a>
+          <a class="btn btn-primary" href="digital">💻 ডিজিটাল প্রোডাক্ট</a>
         </div>
         <label class="filter-box">ক্যাটাগরি
           <select id="catFilter" aria-label="ক্যাটাগরি ফিল্টার"></select>
@@ -453,7 +453,7 @@ function closeModal(){ modal.classList.remove("show"); syncScrollLock(); }
 document.getElementById("openCart").addEventListener("click", openDrawer);
 document.getElementById("closeCart").addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
-document.getElementById("checkoutBtn").addEventListener("click", () => { location.href = "checkout.html?type=digital"; });
+document.getElementById("checkoutBtn").addEventListener("click", () => { location.href = "checkout?type=digital"; });
 function showDetail(id){
   const p = PRODUCTS.find(x => x.id === id); if(!p) return;
   document.getElementById("modalBody").innerHTML = `
