@@ -284,6 +284,12 @@ body.locked{overflow:hidden}
 @media(max-width:680px){.switch-row{flex-wrap:nowrap;width:100%}.switch-row .btn{flex:1;text-align:center;padding:13px 6px;font-size:15px;white-space:nowrap}}
 .nav{position:relative}
 .cart-btn{flex:0 0 auto;margin-left:auto}
+.modal-card{overflow:hidden;display:flex;flex-direction:column;padding:0}
+#modalBody{display:flex;flex-direction:column;min-height:0;flex:1}
+.modal-scroll{overflow-y:auto;overscroll-behavior:contain;padding:32px 32px 8px}
+.modal-foot{flex:none;padding:14px 32px 26px;border-top:1px solid var(--line);background:#fff}
+.modal-card .x{z-index:5;background:#f1ede2}
+@media(max-width:680px){.modal-scroll{padding:22px 22px 6px}.modal-foot{padding:12px 22px 20px}}
 </style>
 </head>
 <body>
@@ -456,7 +462,7 @@ overlay.addEventListener("click", closeDrawer);
 document.getElementById("checkoutBtn").addEventListener("click", () => { location.href = "checkout?type=digital"; });
 function showDetail(id){
   const p = PRODUCTS.find(x => x.id === id); if(!p) return;
-  document.getElementById("modalBody").innerHTML = `
+  document.getElementById("modalBody").innerHTML = `<div class="modal-scroll">
     <img src="assets/${p.id}.jpg" alt="${p.name}" style="width:100%;height:220px;object-fit:cover;border-radius:16px;margin-bottom:16px">
     <span class="badge"><i></i> ${p.cat}</span>
     <h3 style="margin-top:12px">${p.name}</h3>
@@ -465,8 +471,8 @@ function showDetail(id){
     <ul>${p.inside.map(i => `<li>${i}</li>`).join("")}</ul>
     <p><b>ডেলিভারি:</b> পেমেন্ট নিশ্চিত হওয়ার পর মোবাইল নম্বর বা ইমেইলে ডাউনলোড লিংক।<br>
     <b>লাইসেন্স:</b> নিজের একটি ব্যবসা/ব্যক্তিগত কাজে বারবার ব্যবহার করা যাবে; পুনঃবিক্রি বা বিতরণ নয়।</p>
-    <div class="price-row"><span class="price">${bnNum(p.price)}</span><span class="old">${bnNum(p.old)}</span></div>
-    <button class="btn btn-primary" data-add="${p.id}" style="margin-top:16px;width:100%;justify-content:center">কার্টে যোগ করুন</button>`;
+    </div><div class="modal-foot"><div class="price-row"><span class="price">${bnNum(p.price)}</span><span class="old">${bnNum(p.old)}</span></div>
+    <button class="btn btn-primary" data-add="${p.id}" style="margin-top:14px;width:100%;justify-content:center">কার্টে যোগ করুন</button></div>`;
   openModal();
 }
 document.getElementById("closeModal").addEventListener("click", closeModal);
